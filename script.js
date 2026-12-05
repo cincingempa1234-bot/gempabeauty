@@ -1,0 +1,356 @@
+const dataProduk = [
+      // 10 CLEANSER
+      { kategori: "cleanser", brand: "Wardah", nama: "Vitamin C + 8X NMF Amino Radiant Charge Gel Cleanser", harga: "Rp 34.000", desc: "Gel cleanser dengan vitamin C dan 8X NMF amino untuk membersihkan wajah.", warna: "e8f3ee", gambar: "https://d2jlkn4m127vak.cloudfront.net/medias/products/thumbnail-1722312998.webp" },
+      { kategori: "cleanser", brand: "Somethinc", nama: "Low pH Gentle Jelly Cleanser", harga: "Rp 99.000", desc: "Tekstur jelly lembut tanpa membuat kulit terasa kering atau ketarik.", warna: "f3e8ee", gambar: "https://images.somethinc.com/uploads/products/thumbs/500x500/Jelly_Cleanser.jpg" },
+      { kategori: "cleanser", brand: "Skintific", nama: "5X Ceramide Low pH Gentle Care Cleanser 120ml", harga: "Rp 89.000", desc: "Membersihkan kotoran sekaligus menjaga kesehatan skin barrier.", warna: "e8eef3", gambar: "https://cdn.shopify.com/s/files/1/0765/0318/7669/files/sg-11134201-8259i-mv5e2oszqrd1f0.jpg?v=1794195044" },
+      { kategori: "cleanser", brand: "NPURE", nama: "Noni Probiotics Cleanse Me Softly Gel Cleanser 50ml", harga: "Rp 69.000", desc: "Pembersih berbasis gel dengan rangkaian Noni Probiotics untuk kulit sensitif.", warna: "eef3e8", gambar: "https://cdn.shopify.com/s/files/1/0550/8205/7898/files/NONI_Template_SKU-05.jpg?v=1782720828" },
+      { kategori: "cleanser", brand: "Facetology", nama: "Triple Care Acne Calm Cleanser", harga: "Rp 67.500", desc: "Membersihkan pori-pori tersumbat dan merawat kulit berjerawat.", warna: "f3efe8", gambar: "https://facetology.id/wp-content/uploads/2025/03/new-Facetology-Triple-Care-Acne-Calm-Cleanser.webp" },
+      { kategori: "cleanser", brand: "Labore", nama: "GentleBiome™ Mild Cleanser", harga: "Rp 85.000", desc: "Formula non-soap dan non-foam yang aman untuk kulit super kering.", warna: "e8f1f3", gambar: "https://image.femaledaily.com/dyn/210/images/prod-pics/product_1634804700_Labore___M_800x800.png" },
+      { kategori: "cleanser", brand: "Avoskin", nama: "Gentle Facial Wash Natural Sublime Facial Cleanser 100ml", harga: "Rp 119.000", desc: "Pembersih wajah dengan marula oil dan kale untuk membersihkan sekaligus melembapkan.", warna: "f0e8f3", gambar: "https://avoskin-2023.s3.ap-southeast-3.amazonaws.com/uploads/2020/11/LA_AVO_JUL_PDP-General_Web-New_Natural-Sublime-Facial-Cleanser.jpg" },
+      { kategori: "cleanser", brand: "Whitelab", nama: "Brightening Facial Wash", harga: "Rp 42.000", desc: "Membersihkan wajah kusam dengan niacinamide, HyaluComplex-10, dan marine collagen.", warna: "e8f3ec", gambar: "https://www.whitelab.co.id/698-home_default/whitelab-brightening-facial-wash.jpg" },
+      { kategori: "cleanser", brand: "Azarine", nama: "Acne Gentle Cleansing Foam 75ml", harga: "Rp 35.000", desc: "Pembersih wajah untuk kulit rentan berjerawat.", warna: "f3ebe8", gambar: "https://flitts.sgp1.cdn.digitaloceanspaces.com/unified-ecommerce-staging/sciparock/6a6824a5c6c08069e1a2963c/images/376f8c45-46e4-4f7a-b908-d138a6070063.jpeg" },
+      { kategori: "cleanser", brand: "Emina", nama: "Bright Stuff Face Wash 100ml", harga: "Rp 21.000", desc: "Ekstrak summer plum dan vitamin B3 untuk wajah bersih cerah merona.", warna: "f3e8f0", gambar: "https://www.eminacosmetics.com/cfind/source/thumb/images/product/toner/bright-stuff/cover_w236_h255_face-wash-new.png" },
+
+      // 10 TONER
+      { kategori: "toner", brand: "Wardah", nama: "Crystal Secret Exfoliating Toner with Natural AHA+PHA", harga: "Rp 85.000", desc: "Toner eksfoliasi dengan natural AHA dan PHA untuk membantu memperbarui tekstur kulit.", warna: "e8f3ee", gambar: "https://d2jlkn4m127vak.cloudfront.net/medias/products/thumbnail-1645419263.png" },
+      { kategori: "toner", brand: "Somethinc", nama: "Calm Down! PHA 3% Soothing Everyday Toner", harga: "Rp 119.000", desc: "Toner PHA 3% yang menenangkan dan membantu menjaga kenyamanan kulit sensitif.", warna: "f3e8ee", gambar: "https://images.somethinc.com/uploads/products/thumbs/500x500/PDP_Cover_Calm_Down_Toner2.jpg" },
+      { kategori: "toner", brand: "Skintific", nama: "5X Ceramide Soothing Essence Toner 80ml", harga: "Rp 115.000", desc: "Meredakan kulit iritasi dan membantu menjaga skin barrier serta kelembapan.", warna: "e8eef3", gambar: "https://cdn.shopify.com/s/files/1/0765/0318/7669/files/id-11134207-81zth-mejftmc4mrd3e9.jpg?v=1794195853" },
+      { kategori: "toner", brand: "NPURE", nama: "Acne Face Toner Centella Asiatica 150ml", harga: "Rp 95.000", desc: "Toner Centella Asiatica untuk merawat kulit berjerawat.", warna: "eef3e8", gambar: "https://cdn.shopify.com/s/files/1/0550/8205/7898/files/CICA_Template_SKU-02.jpg?v=1784518832" },
+      { kategori: "toner", brand: "Facetology", nama: "Triple Care ExfoLiquid Toner", harga: "Rp 75.000", desc: "Toner eksfoliasi AHA, BHA, PHA, LHA, dan PGA untuk membantu meratakan tekstur kulit.", warna: "f3efe8", gambar: "https://facetology.id/wp-content/uploads/2024/06/toner.png" },
+      { kategori: "toner", brand: "Labore", nama: "GentleBiome™ Hydration Toner", harga: "Rp 140.000", desc: "Toner hidrasi untuk membantu menjaga kelembapan dan kenyamanan skin barrier.", warna: "e8f1f3", gambar: "https://image.femaledaily.com/dyn/210/images/prod-pics/product_1634804750_Labore___H_800x800.png" },
+      { kategori: "toner", brand: "Avoskin", nama: "Your Skin Bae Vitamin C Toner", harga: "Rp 189.000", desc: "Toner Vitamin C, niacinamide, carrot extract, dan raspberry untuk membantu mencerahkan kulit.", warna: "f0e8f3", gambar: "https://avoskin-2023.s3.ap-southeast-3.amazonaws.com/uploads/2021/05/LA_AVO_JUL_PDP_Web-New_Your-Skin-Bae-Vitamin-C-2_-Niacinamide-2_-Carrot-Extract-Raspberry-Toner.jpg" },
+      { kategori: "toner", brand: "Whitelab", nama: "N-Dose+ Intensive Brightening Essence Toner", harga: "Rp 48.000", desc: "Toner untuk membantu mengembalikan pH alami kulit wajah.", warna: "e8f3ec", gambar: "https://www.whitelab.co.id/645-home_default/whitelab-n-dose-intensive-brightening-essence-toner.jpg" },
+      { kategori: "toner", brand: "Azarine", nama: "Azarine Toner for All Skin Types 90ml", harga: "Rp 65.000", desc: "Toner multi-varian untuk membantu merawat kulit kusam, berminyak, berjerawat, atau kering.", warna: "f3ebe8", gambar: "https://flitts.sgp1.cdn.digitaloceanspaces.com/unified-ecommerce-staging/sciparock/6a6824a5c6c08069e1a2963c/images/f0a9badd-786e-488d-aa75-232599695612.jpeg" },
+      { kategori: "toner", brand: "Emina", nama: "Ms. Pimple Acne Solution Face Toner", harga: "Rp 26.000", desc: "Mengontrol minyak berlebih dan menyegarkan kulit rentan berjerawat.", warna: "f3e8f0", gambar: "https://image.femaledaily.com/dyn/300/images/prod-pics/product_1655285845_Face_Toner_800x800.jpg" },
+
+      // 10 SERUM
+      { kategori: "serum", brand: "Wardah", nama: "Crystal Secret 3% Tranexamic Complex + Alpha Arbutin Dark Spot Corrector Serum", harga: "Rp 58.000", desc: "Serum dengan tranexamic complex dan alpha arbutin untuk membantu merawat tampilan noda gelap.", warna: "e8f3ee", gambar: "https://d2jlkn4m127vak.cloudfront.net/medias/products/thumbnail-1730253170.webp" },
+      { kategori: "serum", brand: "Somethinc", nama: "Gentle Bright Niacinamide + Alpha Arbutin Serum", harga: "Rp 115.000", desc: "Serum pencerah untuk membantu merawat kulit normal hingga sensitif.", warna: "f3e8ee", gambar: "https://images.somethinc.com/uploads/products/thumbs/500x500/Gentle_Bright.jpg" },
+      { kategori: "serum", brand: "Skintific", nama: "MSH Niacinamide Brightening Serum 50ml", harga: "Rp 129.000", desc: "Serum niacinamide untuk membantu mencerahkan wajah dan menyamarkan bekas jerawat.", warna: "e8eef3", gambar: "https://cdn.shopify.com/s/files/1/0765/0318/7669/files/sg-11134201-825b4-mv5e2oliikug06.jpg?v=1794195093" },
+      { kategori: "serum", brand: "NPURE", nama: "Marigold Anti-Aging Youth Defense Face Serum", harga: "Rp 119.000", desc: "Serum Marigold untuk membantu menjaga elastisitas kulit dan menyamarkan garis halus.", warna: "eef3e8", gambar: "https://cdn.shopify.com/s/files/1/0550/8205/7898/files/MARIGOLD_Template_SKU-01.jpg?v=1784534869" },
+      { kategori: "serum", brand: "Facetology", nama: "Triple Care Purple Ranger Peeling Treatment Serum 13.5% Total Acids", harga: "Rp 95.000", desc: "Serum peeling dengan AHA, BHA, dan PHA untuk membantu memperbaiki tekstur kulit.", warna: "f3efe8", gambar: "https://facetology.id/wp-content/uploads/2024/12/promo-FACETOLOGY-Triple-Care-Peeling-Serum.webp" },
+      { kategori: "serum", brand: "Labore", nama: "Barrier Repair Serum", harga: "Rp 172.000", desc: "Serum perawatan skin barrier untuk membantu menjaga kelembapan dan merawat kulit sensitif.", warna: "e8f1f3", gambar: "https://image.femaledaily.com/dyn/210/images/prod-pics/product_1676429470_9a0a0fae_a_800x800.png" },
+      { kategori: "serum", brand: "Avoskin", nama: "Your Skin Bae Alpha Arbutin 3% Serum 30ml", harga: "Rp 139.000", desc: "Serum Alpha Arbutin 3% untuk membantu menyamarkan noda dan bekas jerawat.", warna: "f0e8f3", gambar: "https://avoskin-2023.s3.ap-southeast-3.amazonaws.com/uploads/2021/05/LA_AVO_JUL_PDP_Web-New_Your-Skin-Bae-Alpha-Arbutin-3_-Grapeseed-Serum.jpg" },
+      { kategori: "serum", brand: "Whitelab", nama: "N10-Dose+ Brightening Serum Niacinamide 10%", harga: "Rp 79.000", desc: "Serum niacinamide 10% untuk membantu mencerahkan dan menjaga kelembapan kulit.", warna: "e8f3ec", gambar: "https://www.whitelab.co.id/710-home_default/whitelab-n10-dose-brightening-serum-niacinamide-10.jpg" },
+      { kategori: "serum", brand: "Azarine", nama: "Acne Spot Serum 20ml", harga: "Rp 65.000", desc: "Serum totol jerawat untuk membantu merawat jerawat pada area tertentu.", warna: "f3ebe8", gambar: "https://flitts.sgp1.cdn.digitaloceanspaces.com/unified-ecommerce-staging/sciparock/6a6824a5c6c08069e1a2963c/images/35b93614-ce05-4aec-8f6e-2f8e130d995f.png" },
+      { kategori: "serum", brand: "Emina", nama: "Bright Stuff Face Serum", harga: "Rp 49.000", desc: "Serum dengan Oxybiome dan 7% niacinamide untuk membantu mencerahkan kulit kusam.", warna: "f3e8f0", gambar: "https://s3.ap-southeast-1.amazonaws.com/assets.femaledaily.com/remastering-data/production/product/product-1704357975584-" },
+
+      // 10 MOISTURIZER
+      { kategori: "moisturizer", brand: "Wardah", nama: "Crystal Secret Alpha Arbutin + 5% Niacinamide Hyperpigmentation Expert Day Moisturizer", harga: "Rp 52.000", desc: "Pelembap siang dengan alpha arbutin dan niacinamide untuk membantu merawat tampilan warna kulit.", warna: "e8f3ee", gambar: "https://d2jlkn4m127vak.cloudfront.net/medias/products/thumbnail-1730253760.webp" },
+      { kategori: "moisturizer", brand: "Somethinc", nama: "Ceraplump Hydralift Moisturizer Gel", harga: "Rp 169.000", desc: "Pelembap gel dengan klaim mengunci hidrasi hingga 48 jam untuk kulit terasa plump.", warna: "f3e8ee", gambar: "https://images.somethinc.com/uploads/products/thumbs/500x500/Ceraplump_Moisturizer.jpg" },
+      { kategori: "moisturizer", brand: "Skintific", nama: "5X Ceramide Barrier Repair Moisture Gel 100g", harga: "Rp 139.000", desc: "Melembapkan kulit dan membantu menjaga skin barrier dengan lima jenis ceramide.", warna: "e8eef3", gambar: "https://cdn.shopify.com/s/files/1/0765/0318/7669/files/id-11134207-822wj-mn2ap6qudu6b34_58dbd3e4-7aa5-4609-8f00-5f0bae1ea6ce.jpg?v=1794195558" },
+      { kategori: "moisturizer", brand: "NPURE", nama: "Centella Asiatica Acne Clear Barrier Moisturizer", harga: "Rp 99.000", desc: "Pelembap Centella Asiatica untuk menjaga skin barrier dan menenangkan kulit.", warna: "eef3e8", gambar: "https://cdn.shopify.com/s/files/1/0550/8205/7898/files/CICA_Template_SKU-03.jpg?v=1784192448" },
+      { kategori: "moisturizer", brand: "Facetology", nama: "Triple Care Ceramoist B5 Barrier Boost Cream", harga: "Rp 89.000", desc: "Krim pelembap Ceramoist dengan ceramide dan panthenol untuk membantu menjaga skin barrier.", warna: "f3efe8", gambar: "https://facetology.id/wp-content/uploads/2026/02/Facetology-Triple-Care-Ceramoist-B5-Barrier-Boost.webp" },
+      { kategori: "moisturizer", brand: "Labore", nama: "BiomeRepair™ Barrier Revive Cream", harga: "Rp 165.000", desc: "Krim pelembap kaya nutrisi untuk kulit sangat kering dan sensitif.", warna: "e8f1f3", gambar: "https://image.femaledaily.com/dyn/210/images/prod-pics/product_1634805337_Labore___B_800x800.png" },
+      { kategori: "moisturizer", brand: "Avoskin", nama: "Your Skin Bae GCT Aqua Ceramide Moisturizer 15ml", harga: "Rp 109.000", desc: "Pelembap Aqua Ceramide untuk membantu menghidrasi kulit.", warna: "f0e8f3", gambar: "https://avoskin-2023.s3.ap-southeast-3.amazonaws.com/uploads/2022/04/LA_AVO_JUL_PDP_Web-New_Your-Skin-Bae-Glow-Concentrate-Treatment-2_-Aqua-Ceramide-Multi-Probiome-Hyaluronic-Acid-15-ml.jpg" },
+      { kategori: "moisturizer", brand: "Whitelab", nama: "Intensive Brightening Day Cream", harga: "Rp 84.000", desc: "Krim siang untuk membantu menjaga kelembapan dan mencerahkan kulit.", warna: "e8f3ec", gambar: "https://www.whitelab.co.id/688-home_default/whitelab-intensive-brightening-day-cream.jpg" },
+      { kategori: "moisturizer", brand: "Azarine", nama: "Oil Free Brightening Daily Moisturizer 40ml", harga: "Rp 69.000", desc: "Pelembap ringan untuk kulit berminyak dan rentan berjerawat.", warna: "f3ebe8", gambar: "https://flitts.sgp1.cdn.digitaloceanspaces.com/unified-ecommerce-staging/sciparock/6a6824a5c6c08069e1a2963c/images/2ad135e1-9e1e-4a51-aa73-f4bb6afe0394.webp" },
+      { kategori: "moisturizer", brand: "Emina", nama: "Water Calming Gel 30g", harga: "Rp 42.000", desc: "Pelembap ringan untuk membantu menjaga hidrasi kulit.", warna: "f3e8f0", gambar: "https://www.eminacosmetics.com/cfind/source/thumb/images/cover_w506_h506_tw234_th234_x10_y138_screenshot-2025-01-23-152648.png" },
+
+      // 10 SUNSCREEN
+      { kategori: "sunscreen", brand: "Wardah", nama: "UV Shield Tone Up Sunscreen Serum SPF 50 PA+++", harga: "Rp 37.000", desc: "Sunscreen serum SPF 50 dengan efek tone up untuk perlindungan harian dari sinar UV.", warna: "e8f3ee", gambar: "https://d2jlkn4m127vak.cloudfront.net/medias/products/thumbnail-1724900104.webp" },
+      { kategori: "sunscreen", brand: "Somethinc", nama: "Holyshield Watery Sunscreen Gel SPF 50+ PA++++", harga: "Rp 125.000", desc: "Sunscreen gel dengan sensasi cooling dan perlindungan SPF 50+ PA++++.", warna: "f3e8ee", gambar: "https://images.somethinc.com/uploads/products/thumbs/500x500/White_BG.jpg" },
+      { kategori: "sunscreen", brand: "Skintific", nama: "5X Ceramide Serum Sunscreen SPF 50+ PA++++", harga: "Rp 119.000", desc: "Melindungi dari sinar UV sekaligus merawat kelembapan skin barrier.", warna: "e8eef3", gambar: "https://cdn.shopify.com/s/files/1/0765/0318/7669/files/id-11134207-81ztl-mezd0ela4snc11.jpg?v=1794195169" },
+      { kategori: "sunscreen", brand: "NPURE", nama: "Cica Beat The Sun Glow SPF 50 PA++++", harga: "Rp 89.000", desc: "Tabir surya Cica Beat dengan perlindungan SPF 50 PA++++.", warna: "eef3e8", gambar: "https://cdn.shopify.com/s/files/1/0550/8205/7898/files/SUNSCREEN_Template_SKU-01.jpg?v=1784538286" },
+      { kategori: "sunscreen", brand: "Facetology", nama: "All Skin Type Sunscreen SPF 30 PA++++ 30ml", harga: "Rp 79.900", desc: "Sunscreen ringan SPF 30 PA++++ untuk semua jenis kulit.", warna: "f3efe8", gambar: "https://facetology.id/wp-content/uploads/2026/05/sunscreen-facetology.webp" },
+      { kategori: "sunscreen", brand: "Labore", nama: "BiomeProtect™ Physical Sunscreen SPF 50+ PA++++", harga: "Rp 170.000", desc: "Sunscreen mineral dengan zinc oxide dan titanium dioxide yang dirancang untuk kulit sensitif.", warna: "e8f1f3", gambar: "https://image.femaledaily.com/dyn/210/images/prod-pics/product_1634805417_Labore___P_800x800.png" },
+      { kategori: "sunscreen", brand: "Avoskin", nama: "Your Skin Bae Shield of Sun SPF 50 PA++++ 30ml", harga: "Rp 116.000", desc: "Sunscreen dengan perlindungan SPF 50 PA++++.", warna: "f0e8f3", gambar: "https://avoskin-2023.s3.ap-southeast-3.amazonaws.com/uploads/2022/07/LA_AVO_JUL_PDP_Web-New_Your-Skin-Bae-Shield-of-Sun-Essence-SPF-50-PA-30-ml.jpg" },
+      { kategori: "sunscreen", brand: "Whitelab", nama: "UV Shield Tank Sunscreen Gel SPF 50++ PA++++", harga: "Rp 75.000", desc: "Melindungi kulit dari sinar UVA, UVB, blue light, dan radikal bebas.", warna: "e8f3ec", gambar: "https://www.whitelab.co.id/676-medium_default/whitelab-uv-shield-tank-sunscreen-gel-spf-50-pa.jpg" },
+      { kategori: "sunscreen", brand: "Azarine", nama: "Hydrasoothe Sunscreen Gel SPF 45 PA++++ 50ml", harga: "Rp 65.000", desc: "Sunscreen gel ringan dengan perlindungan SPF 45 PA++++.", warna: "f3ebe8", gambar: "https://flitts.sgp1.cdn.digitaloceanspaces.com/unified-ecommerce-staging/sciparock/6a6824a5c6c08069e1a2963c/images/c9cd8c0c-02cb-4594-9611-217c295b824f.jpeg" },
+      { kategori: "sunscreen", brand: "Emina", nama: "Sun Battle SPF 50 PA++++ Barrier Hydraburst Sunscreen 30ml", harga: "Rp 45.000", desc: "Sunscreen SPF 50 PA++++ dengan formula Barrier Hydraburst.", warna: "f3e8f0", gambar: "https://www.eminacosmetics.com/cfind/source/thumb/images/product/sun-battle-spf-50/cover_w236_h255_packshot-adjust-236-x-255.png" }
+    ];
+
+    const artikelSkincare = [
+      {
+        kategori: "Dasar Skincare",
+        judul: "Urutan Skincare Pagi dan Malam untuk Pemula",
+        tanggal: "3 Desember 2026",
+        waktuBaca: "4 menit baca",
+        ringkasan: "Mulai dari rutinitas sederhana: membersihkan, melembapkan, dan melindungi kulit.",
+        ikon: "fa-layer-group",
+        warna: ["#d9eee4", "#a9d8c2"],
+        isi: [
+          {
+            subjudul: "Rutinitas pagi dan malam",
+            paragraf: [
+              "Pada pagi hari, gunakan pembersih yang lembut bila diperlukan, lanjutkan dengan pelembap, lalu akhiri dengan sunscreen. Pada malam hari, bersihkan sunscreen atau riasan, cuci wajah, dan gunakan pelembap.",
+              "Serum atau bahan aktif bukan keharusan untuk memulai. Rutinitas dasar yang nyaman dan dilakukan konsisten biasanya lebih mudah dijaga daripada banyak langkah sekaligus."
+            ]
+          },
+          {
+            subjudul: "Pakai dari tekstur ringan ke lebih kental",
+            paragraf: [
+              "Sebagai panduan umum, aplikasikan produk bertekstur ringan lebih dahulu, kemudian produk yang lebih kental. Tetap ikuti petunjuk pada kemasan karena urutan dan cara pakai bisa berbeda antarproduk."
+            ]
+          },
+          {
+            subjudul: "Kenalkan produk baru secara bertahap",
+            paragraf: [
+              "Tambahkan satu produk baru dalam satu waktu agar lebih mudah mengetahui respons kulit. Hentikan pemakaian jika muncul iritasi yang menetap, dan konsultasikan ke dokter kulit bila keluhan berat atau tidak membaik."
+            ]
+          }
+        ]
+      },
+      {
+        kategori: "Perlindungan Matahari",
+        judul: "Sunscreen: Cara Memilih dan Menggunakannya",
+        tanggal: "3 Desember 2026",
+        waktuBaca: "5 menit baca",
+        ringkasan: "Kenali perlindungan yang perlu dicari, cara mengaplikasikan, dan kapan perlu mengulang pemakaian.",
+        ikon: "fa-sun",
+        warna: ["#fff0c2", "#f7c96b"],
+        isi: [
+          {
+            subjudul: "Pilih perlindungan yang sesuai",
+            paragraf: [
+              "Untuk aktivitas harian, pilih sunscreen dengan perlindungan UVA dan UVB serta SPF 30 atau lebih. Pertimbangkan tekstur yang nyaman agar produk lebih mudah dipakai rutin, dan periksa petunjuk maupun tanggal kedaluwarsa pada kemasan."
+            ]
+          },
+          {
+            subjudul: "Gunakan secukupnya dan merata",
+            paragraf: [
+              "Aplikasikan sunscreen sebagai langkah terakhir perawatan kulit pagi sebelum makeup. Patokan dua ruas jari sering digunakan untuk wajah dan leher, tetapi kebutuhan dapat berbeda menurut bentuk produk; ikuti petunjuk pemakaian pada kemasan.",
+              "Jangan lupakan telinga, garis rambut, leher, dan bagian kulit lain yang terpapar. Topi, pakaian tertutup, dan berteduh tetap membantu mengurangi paparan sinar matahari."
+            ]
+          },
+          {
+            subjudul: "Ulangi pemakaian saat terpapar matahari",
+            paragraf: [
+              "Saat berada di luar ruangan, ulangi pemakaian kira-kira setiap dua jam, serta setelah berenang, berkeringat banyak, atau mengeringkan kulit dengan handuk. Sunscreen tidak menghilangkan seluruh risiko paparan, jadi kombinasikan dengan perlindungan fisik."
+            ]
+          }
+        ]
+      },
+      {
+        kategori: "Skin Barrier",
+        judul: "Skin Barrier Terganggu? Kenali Tanda dan Perawatannya",
+        tanggal: "3 Desember 2026",
+        waktuBaca: "4 menit baca",
+        ringkasan: "Kulit terasa kering, perih, atau mudah iritasi bisa menjadi tanda untuk menyederhanakan rutinitas.",
+        ikon: "fa-shield-heart",
+        warna: ["#dce9f5", "#a9c8e8"],
+        isi: [
+          {
+            subjudul: "Perhatikan perubahan pada kulit",
+            paragraf: [
+              "Rasa kering atau tertarik, kemerahan, dan perih saat memakai produk yang biasanya nyaman dapat menandakan kulit sedang sensitif. Gejala ini tidak selalu berarti skin barrier rusak, karena penyebab lain juga mungkin terjadi."
+            ]
+          },
+          {
+            subjudul: "Kembali ke perawatan dasar",
+            paragraf: [
+              "Untuk sementara, pilih pembersih lembut, pelembap sederhana, dan sunscreen pada siang hari. Kurangi scrub dan penggunaan bahan aktif yang berpotensi mengiritasi sampai kulit terasa lebih nyaman.",
+              "Pelembap dengan bahan seperti gliserin atau ceramide dapat membantu menjaga kelembapan. Pilih formula yang cocok dengan kulitmu dan ikuti aturan pakainya."
+            ]
+          },
+          {
+            subjudul: "Jangan memaksakan produk",
+            paragraf: [
+              "Hentikan produk yang memicu rasa terbakar atau iritasi. Jika keluhan memburuk, menetap, terasa nyeri, atau disertai luka, mintalah saran tenaga kesehatan daripada mencoba banyak produk baru sekaligus."
+            ]
+          }
+        ]
+      },
+      {
+        kategori: "Mengenal Bahan Aktif",
+        judul: "Niacinamide, AHA, BHA, dan Retinoid: Kenali Fungsinya",
+        tanggal: "3 Desember 2026",
+        waktuBaca: "6 menit baca",
+        ringkasan: "Pahami perbedaan beberapa bahan aktif populer sebelum memilih produk untuk kebutuhan kulit.",
+        ikon: "fa-flask",
+        warna: ["#eadff5", "#c5a9df"],
+        isi: [
+          {
+            subjudul: "Setiap bahan punya tujuan berbeda",
+            paragraf: [
+              "Niacinamide banyak digunakan dalam produk perawatan kulit untuk membantu menjaga kelembapan dan tampilan kulit. AHA membantu eksfoliasi permukaan kulit, sementara BHA seperti salicylic acid sering dipilih untuk kulit berminyak dan pori tersumbat.",
+              "Retinoid adalah kelompok bahan turunan vitamin A yang digunakan untuk berbagai kebutuhan kulit. Jenis dan kekuatannya berbeda-beda, sehingga pemilihan produk perlu mempertimbangkan kondisi kulit dan petunjuk pemakaian."
+            ]
+          },
+          {
+            subjudul: "Mulai perlahan",
+            paragraf: [
+              "Gunakan satu bahan aktif baru terlebih dahulu, mulai dari frekuensi rendah sesuai petunjuk produk, dan amati respons kulit. Memakai banyak bahan aktif sekaligus dapat meningkatkan risiko kering atau iritasi; jangan mengejar hasil dengan menambah dosis sendiri."
+            ]
+          },
+          {
+            subjudul: "Perhatikan kondisi khusus",
+            paragraf: [
+              "Gunakan sunscreen pada siang hari, terutama saat memakai bahan yang membuat kulit lebih sensitif terhadap matahari. Jika sedang hamil atau merencanakan kehamilan, konsultasikan penggunaan retinoid dengan dokter. Untuk iritasi yang menetap, hentikan produk dan minta saran tenaga kesehatan."
+            ]
+          }
+        ]
+      },
+      {
+        kategori: "Perawatan Jerawat",
+        judul: "Merawat Kulit Berjerawat Tanpa Membuatnya Makin Iritasi",
+        tanggal: "3 Desember 2026",
+        waktuBaca: "5 menit baca",
+        ringkasan: "Rutinitas lembut dan konsisten lebih baik daripada menggosok atau memencet jerawat.",
+        ikon: "fa-face-smile",
+        warna: ["#f7dfe3", "#eab4bf"],
+        isi: [
+          {
+            subjudul: "Rawat dengan lembut",
+            paragraf: [
+              "Cuci wajah dengan pembersih lembut dan air suam-suam kuku, lalu gunakan pelembap yang terasa nyaman. Hindari menggosok wajah keras-keras, scrub kasar, dan kebiasaan memencet jerawat karena dapat memperparah iritasi serta meningkatkan risiko bekas."
+            ]
+          },
+          {
+            subjudul: "Pilih produk secara bertahap",
+            paragraf: [
+              "Bahan seperti salicylic acid atau benzoyl peroxide digunakan dalam sebagian produk jerawat. Keduanya tidak cocok untuk semua orang; ikuti label, mulai perlahan, dan hentikan jika terjadi iritasi berat. Hindari menumpuk beberapa produk aktif baru sekaligus."
+            ]
+          },
+          {
+            subjudul: "Kapan perlu konsultasi?",
+            paragraf: [
+              "Perubahan kulit biasanya tidak terjadi dalam semalam, jadi hindari mengganti semua produk setiap beberapa hari. Jika jerawat terasa nyeri, terus muncul, meninggalkan bekas, atau memengaruhi rasa percaya diri, dokter kulit dapat membantu menentukan perawatan yang sesuai."
+            ]
+          }
+        ]
+      }
+    ];
+
+function renderProductImage(product, className) {
+  if (product.gambar) {
+    return `<img class="${className} object-contain" src="${product.gambar}" alt="${product.brand} ${product.nama}" loading="lazy" decoding="async">`;
+  }
+  return `<div class="${className} flex flex-col items-center justify-center gap-2 p-6 text-center text-charcoal" style="background-color: #${product.warna}"><span class="font-semibold">${product.brand}</span><span class="text-sm">${product.nama}</span></div>`;
+}
+
+function renderFeaturedProducts() {
+  const grid = document.getElementById("productGrid");
+  if (!grid) return;
+
+  const featured = dataProduk
+    .map((product, index) => ({ product, index }))
+    .filter(({ product }) => product.gambar)
+    .slice(0, 8);
+
+  grid.innerHTML = featured.map(({ product, index }) => `
+    <article class="overflow-hidden rounded-2xl border border-sage/70 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+      <a href="detail-produk.html?id=${index}" class="block">
+        <div class="flex aspect-square items-center justify-center p-6" style="background-color: #${product.warna}">
+          ${renderProductImage(product, "h-full w-full")}
+        </div>
+        <div class="p-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-800">${product.brand}</span>
+          <h3 class="mt-2 line-clamp-2 font-semibold text-charcoal">${product.nama}</h3>
+          <p class="mt-3 font-bold text-emerald-800">${product.harga}</p>
+        </div>
+      </a>
+    </article>
+  `).join("");
+}
+
+function renderProductDetail() {
+  const container = document.getElementById("productDetailContainer");
+  if (!container) return;
+
+  const id = new URLSearchParams(window.location.search).get("id");
+  const numericId = Number.parseInt(id, 10);
+  const product = Number.isInteger(numericId) && String(numericId) === id
+    ? dataProduk[numericId]
+    : dataProduk.find(item => item.nama === id);
+
+  if (!product) {
+    container.innerHTML = `<p class="rounded-2xl border border-sage bg-white p-8 text-center">Produk tidak ditemukan. <a class="font-semibold text-emerald-800 underline" href="produk.html">Kembali ke katalog</a>.</p>`;
+    return;
+  }
+
+  container.innerHTML = `
+    <article class="grid overflow-hidden rounded-3xl border border-sage bg-white shadow-sm md:grid-cols-2">
+      <div class="flex min-h-80 items-center justify-center p-8" style="background-color: #${product.warna}">
+        ${renderProductImage(product, "h-full max-h-[34rem] w-full")}
+      </div>
+      <div class="flex flex-col justify-center p-8 md:p-12">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-800">${product.brand}</span>
+        <h1 class="mt-3 font-heading text-3xl font-bold text-charcoal">${product.nama}</h1>
+        <p class="mt-5 leading-relaxed text-charcoal/75">${product.desc}</p>
+        <p class="mt-7 text-2xl font-bold text-emerald-800">${product.harga}</p>
+        <a href="produk.html" class="mt-8 inline-flex w-fit rounded-full bg-charcoal px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-900">Lihat katalog</a>
+      </div>
+    </article>
+  `;
+}
+
+function initializeArticles() {
+  const grid = document.getElementById("articlesGrid");
+  const modal = document.getElementById("articleModal");
+  const closeButton = document.getElementById("closeArticleBtn");
+  const backdrop = document.getElementById("articleBackdrop");
+  const cover = document.getElementById("modalArticleCover");
+  const coverIcon = document.getElementById("modalArticleIcon");
+  const title = document.getElementById("modalArticleTitle");
+  const date = document.getElementById("modalArticleDate");
+  const content = document.getElementById("modalArticleContent");
+
+  if (!grid || !modal || !closeButton || !backdrop || !cover || !coverIcon || !title || !date || !content) return;
+
+  grid.innerHTML = artikelSkincare.map((artikel, index) => `
+    <article class="overflow-hidden rounded-2xl border border-sage/70 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+      <div class="relative flex h-48 items-center justify-center" style="background: linear-gradient(135deg, ${artikel.warna[0]}, ${artikel.warna[1]})">
+        <i class="fa-solid ${artikel.ikon} text-6xl text-white/90 drop-shadow-sm" aria-hidden="true"></i>
+        <span class="absolute bottom-4 left-4 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-emerald-900">${artikel.kategori}</span>
+      </div>
+      <div class="p-6">
+        <div class="mb-3 flex items-center gap-2 text-xs text-charcoal/55">
+          <span>${artikel.tanggal}</span><span aria-hidden="true">&bull;</span><span>${artikel.waktuBaca}</span>
+        </div>
+        <h2 class="font-heading text-xl font-bold leading-snug text-charcoal">${artikel.judul}</h2>
+        <p class="mt-3 text-sm leading-relaxed text-charcoal/70">${artikel.ringkasan}</p>
+        <button type="button" class="mt-5 inline-flex items-center gap-2 font-semibold text-emerald-800 transition hover:text-emerald-950" data-article-index="${index}" aria-haspopup="dialog" aria-controls="articleModal">
+          Baca Selengkapnya <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+        </button>
+      </div>
+    </article>
+  `).join("");
+
+  let triggerToRestore = null;
+
+  function closeArticle() {
+    modal.classList.add("hidden");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("overflow-hidden");
+    if (triggerToRestore) triggerToRestore.focus();
+  }
+
+  function openArticle(index, trigger) {
+    const artikel = artikelSkincare[index];
+    if (!artikel) return;
+
+    triggerToRestore = trigger;
+    title.textContent = artikel.judul;
+    date.textContent = artikel.tanggal;
+    cover.style.background = `linear-gradient(135deg, ${artikel.warna[0]}, ${artikel.warna[1]})`;
+    coverIcon.className = `fa-solid ${artikel.ikon} text-6xl text-white/90 drop-shadow-sm`;
+    content.innerHTML = artikel.isi.map(bagian => `
+      <section>
+        <h4 class="font-heading text-lg font-bold text-charcoal">${bagian.subjudul}</h4>
+        ${bagian.paragraf.map(paragraf => `<p>${paragraf}</p>`).join("")}
+      </section>
+    `).join("");
+    modal.classList.remove("hidden");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("overflow-hidden");
+    closeButton.focus();
+  }
+
+  grid.addEventListener("click", event => {
+    const trigger = event.target.closest("[data-article-index]");
+    if (!trigger) return;
+    openArticle(Number(trigger.dataset.articleIndex), trigger);
+  });
+  closeButton.addEventListener("click", closeArticle);
+  backdrop.addEventListener("click", closeArticle);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !modal.classList.contains("hidden")) closeArticle();
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderFeaturedProducts();
+  renderProductDetail();
+  initializeArticles();
+});
