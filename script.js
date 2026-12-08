@@ -289,18 +289,18 @@ function initializeArticles() {
   if (!grid || !modal || !closeButton || !backdrop || !cover || !coverIcon || !title || !date || !content) return;
 
   grid.innerHTML = artikelSkincare.map((artikel, index) => `
-    <article class="overflow-hidden rounded-2xl border border-sage/70 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-      <div class="relative flex h-48 items-center justify-center" style="background: linear-gradient(135deg, ${artikel.warna[0]}, ${artikel.warna[1]})">
+    <article class="article-card overflow-hidden rounded-2xl border border-sage/70 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+      <div class="article-cover relative flex h-48 items-center justify-center" style="background: linear-gradient(135deg, ${artikel.warna[0]}, ${artikel.warna[1]})">
         <i class="fa-solid ${artikel.ikon} text-6xl text-white/90 drop-shadow-sm" aria-hidden="true"></i>
-        <span class="absolute bottom-4 left-4 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-emerald-900">${artikel.kategori}</span>
+        <span class="article-category absolute bottom-4 left-4 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-emerald-900">${artikel.kategori}</span>
       </div>
-      <div class="p-6">
-        <div class="mb-3 flex items-center gap-2 text-xs text-charcoal/55">
+      <div class="article-card-body p-6">
+        <div class="article-meta mb-3 flex items-center gap-2 text-xs text-charcoal/55">
           <span>${artikel.tanggal}</span><span aria-hidden="true">&bull;</span><span>${artikel.waktuBaca}</span>
         </div>
-        <h2 class="font-heading text-xl font-bold leading-snug text-charcoal">${artikel.judul}</h2>
-        <p class="mt-3 text-sm leading-relaxed text-charcoal/70">${artikel.ringkasan}</p>
-        <button type="button" class="mt-5 inline-flex items-center gap-2 font-semibold text-emerald-800 transition hover:text-emerald-950" data-article-index="${index}" aria-haspopup="dialog" aria-controls="articleModal">
+        <h2 class="article-card-title font-heading text-xl font-bold leading-snug text-charcoal">${artikel.judul}</h2>
+        <p class="article-summary mt-3 text-sm leading-relaxed text-charcoal/70">${artikel.ringkasan}</p>
+        <button type="button" class="article-read-button mt-5 inline-flex items-center gap-2 font-semibold text-emerald-800 transition hover:text-emerald-950" data-article-index="${index}" aria-haspopup="dialog" aria-controls="articleModal">
           Baca Selengkapnya <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
         </button>
       </div>
