@@ -1,22 +1,97 @@
-/* Custom Styles for Svastha Glow Multi-Page Website */
+/* Custom Styles for Gempy Beauty Skincare Multi-Page Website */
 
 html {
   scroll-behavior: smooth;
 }
 
+.gempy-page {
+  --gempy-cream: #fbf8f3;
+  --gempy-ink: #34453b;
+  --gempy-forest: #405a48;
+  --gempy-sage: #e7efe8;
+  --gempy-sage-deep: #d3e1d5;
+  --gempy-rose: #ead4ca;
+  --gempy-gold: #d7bc91;
+  --gempy-gold-hover: #c9aa7a;
+  --gempy-gold-deep: #ad7c46;
+  --gempy-border: #e4e9e1;
+  --gempy-muted: #70776f;
+  background-color: var(--gempy-cream) !important;
+  background-image:
+    radial-gradient(ellipse at 10% 12%, rgba(207, 225, 210, 0.62), transparent 34%),
+    radial-gradient(ellipse at 90% 18%, rgba(237, 215, 204, 0.5), transparent 32%),
+    radial-gradient(ellipse at 72% 88%, rgba(219, 231, 218, 0.46), transparent 38%),
+    linear-gradient(135deg, #fcfaf6 0%, #f4f7f1 52%, #fff8f3 100%) !important;
+  background-attachment: fixed !important;
+}
+
+.gempy-page nav.sticky {
+  background-color: rgba(251, 248, 243, 0.9) !important;
+  border-color: var(--gempy-sage-deep) !important;
+}
+
+.gempy-page > section {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.gempy-page .bg-amber-400 {
+  background-color: var(--gempy-gold) !important;
+}
+
+.gempy-page .bg-amber-500 {
+  background-color: var(--gempy-gold) !important;
+  color: var(--gempy-ink) !important;
+}
+
+.gempy-page .hover\:bg-amber-500:hover {
+  background-color: var(--gempy-gold-hover) !important;
+}
+
+.gempy-page .text-amber-400 {
+  color: var(--gempy-gold-deep) !important;
+}
+
+.gempy-page > a[aria-label="Chat WhatsApp"] {
+  background-color: #25d366 !important;
+}
+
+.gempy-page > a[aria-label="Chat WhatsApp"]:hover {
+  background-color: #1faa56 !important;
+}
+
+@media (max-width: 900px) {
+  .gempy-page > header {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px 20px;
+  }
+
+  .gempy-page > header nav {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 16px;
+  }
+
+  .gempy-page > header .logo-text {
+    font-size: 17px;
+  }
+}
+
 .filter-btn.active {
-  background-color: #2C3E35;
+  background-color: var(--gempy-forest);
   color: #ffffff;
-  border-color: #2C3E35;
+  border-color: var(--gempy-forest);
 }
 
 .filter-btn:not(.active) {
   background-color: #ffffff;
-  color: #2C3E35;
+  color: var(--gempy-ink);
 }
 
 .filter-btn:hover:not(.active) {
-  background-color: #E8F3EE;
+  background-color: var(--gempy-sage);
 }
 
 ::-webkit-scrollbar {
@@ -24,14 +99,14 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #FAF9F6;
+  background: #fbf8f3;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #cbd6cc;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+  background: #93a697;
 }

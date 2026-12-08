@@ -3,19 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tentang Kami — Svastha Glow</title>
+  <title>Tentang Kami — Gempy Beauty Skincare</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            sage: '#E8F3EE',
-            offwhite: '#FAF9F6',
-            blush: '#F4D0D0',
-            charcoal: '#2C3E35',
-            yellowcart: '#FFD700',
-            yellowcarthover: '#E6C200'
+            sage: '#E7EFE8',
+            offwhite: '#FBF8F3',
+            blush: '#EAD4CA',
+            charcoal: '#34453B',
+            yellowcart: '#D7BC91',
+            yellowcarthover: '#C9AA7A',
+            emerald: {
+              100: '#EEF3EE',
+              500: '#64806A',
+              600: '#55735C',
+              700: '#49664F',
+              800: '#3F5B47',
+              900: '#344D3D',
+              950: '#263A2F'
+            }
           },
           fontFamily: {
             heading: ['Playfair Display', 'serif'],
@@ -31,10 +40,10 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-offwhite text-charcoal font-body antialiased flex flex-col min-h-screen selection:bg-blush selection:text-charcoal">
+<body class="gempy-page bg-offwhite text-charcoal font-body antialiased flex flex-col min-h-screen selection:bg-blush selection:text-charcoal">
 
   <!-- Floating WhatsApp Button -->
-  <a href="https://wa.me/6287783909504?text=Halo%20Svastha%20Glow,%20saya%20ingin%20konsultasi%20produk%20skincare" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-40 bg-emerald-500 hover:bg-emerald-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition duration-300 hover:scale-110 group" aria-label="Chat WhatsApp">
+  <a href="https://wa.me/6287783909504?text=Halo%20Gempy%20Beauty%20Skincare,%20saya%20ingin%20konsultasi%20produk%20skincare" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-40 bg-emerald-500 hover:bg-emerald-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition duration-300 hover:scale-110 group" aria-label="Chat WhatsApp">
     <i class="fab fa-whatsapp text-3xl"></i>
     <span class="absolute right-16 bg-charcoal text-white text-xs px-3 py-1.5 rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition duration-200 pointer-events-none shadow-md">Chat Konsultasi CS</span>
   </a>
@@ -52,8 +61,8 @@
               <path d="M12 14.5l2.5-2" />
             </svg>
           </div>
-          <span class="font-heading text-2xl font-bold tracking-tight text-charcoal">
-            Svastha <span class="text-emerald-800 italic font-normal">Glow</span>
+          <span class="font-heading text-xl font-bold tracking-tight text-charcoal">
+            Gempy <span class="text-emerald-800 italic font-normal">Beauty Skincare</span>
           </span>
         </a>
 
@@ -88,17 +97,64 @@
     </div>
   </nav>
 
-  <!-- Tentang Svastha Glow Section -->
+  <!-- Tentang Gempy Beauty Skincare Section -->
   <section class="py-16 sm:py-24 bg-offwhite flex-1">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        <!-- Foto Skincare Routine -->
+        <!-- Kolase Skincare Routine -->
         <div class="lg:col-span-6">
-          <div class="relative rounded-3xl overflow-hidden border border-sage shadow-sm bg-sage/20 aspect-[4/3]">
-            <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&q=80&w=900" alt="Rutinitas perawatan kulit harian Svastha Glow" class="w-full h-full object-cover">
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/85 via-charcoal/45 to-transparent p-6 text-white">
-              <p class="font-heading text-xl sm:text-2xl font-bold">Terbukti Aman &amp; Teruji</p>
-              <p class="text-xs sm:text-sm text-white/85 mt-1">Mengedepankan transparansi bahan dan keaslian 100% produk.</p>
+          <div class="relative aspect-[4/3] overflow-hidden rounded-3xl border border-sage bg-gradient-to-br from-[#e7efe8] via-[#fbf6ed] to-[#f0dfd7] p-4 shadow-sm sm:p-6">
+            <div class="pointer-events-none absolute -left-12 -top-12 h-40 w-40 rounded-full bg-white/70 blur-2xl"></div>
+            <div class="pointer-events-none absolute -bottom-16 -right-10 h-48 w-48 rounded-full bg-emerald-100/80 blur-2xl"></div>
+            <div class="absolute left-5 top-4 z-10">
+              <span class="rounded-full border border-white/80 bg-white/75 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-900 shadow-sm sm:text-xs">Daily Skincare Essentials</span>
+            </div>
+            <div class="absolute inset-x-4 bottom-4 top-14 z-10 grid grid-cols-6 grid-rows-2 gap-2 sm:inset-x-6 sm:bottom-6 sm:top-16 sm:gap-4">
+              <figure class="col-span-2 row-start-1 flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/80 bg-white/85 p-2 shadow-lg shadow-emerald-950/10 transition duration-300 hover:-translate-y-1 hover:rotate-1 sm:p-3">
+                <div class="flex min-h-0 flex-1 items-center justify-center">
+                  <img src="https://d2jlkn4m127vak.cloudfront.net/medias/products/thumbnail-1724900104.webp" alt="Wardah UV Shield sunscreen" class="h-full w-full object-contain" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="mt-1 text-center leading-tight">
+                  <span class="block truncate text-[10px] font-bold text-charcoal sm:text-xs">Wardah</span>
+                  <span class="block text-[9px] text-charcoal/65 sm:text-[10px]">Sunscreen</span>
+                </figcaption>
+              </figure>
+              <figure class="col-span-2 row-start-1 flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/80 bg-white/85 p-2 shadow-lg shadow-emerald-950/10 transition duration-300 hover:-translate-y-1 hover:-rotate-1 sm:p-3">
+                <div class="flex min-h-0 flex-1 items-center justify-center">
+                  <img src="https://image.femaledaily.com/dyn/300/images/prod-pics/e0acc08b75ca6ade4fbafa142da3ee52.jpg" alt="Azarine Acne Spot Serum" class="h-full w-full object-contain" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="mt-1 text-center leading-tight">
+                  <span class="block truncate text-[10px] font-bold text-charcoal sm:text-xs">Azarine</span>
+                  <span class="block text-[9px] text-charcoal/65 sm:text-[10px]">Serum</span>
+                </figcaption>
+              </figure>
+              <figure class="col-span-2 row-start-1 flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/80 bg-white/85 p-2 shadow-lg shadow-emerald-950/10 transition duration-300 hover:-translate-y-1 hover:rotate-1 sm:p-3">
+                <div class="flex min-h-0 flex-1 items-center justify-center">
+                  <img src="https://image.femaledaily.com/dyn/300/images/prod-pics/product_1661744063_f76585b9_5_800x800.png" alt="Skintific 5X Ceramide Barrier Repair Moisture Gel" class="h-full w-full object-contain" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="mt-1 text-center leading-tight">
+                  <span class="block truncate text-[10px] font-bold text-charcoal sm:text-xs">Skintific</span>
+                  <span class="block text-[9px] text-charcoal/65 sm:text-[10px]">Moisturizer</span>
+                </figcaption>
+              </figure>
+              <figure class="col-span-2 col-start-2 row-start-2 flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/80 bg-white/85 p-2 shadow-lg shadow-emerald-950/10 transition duration-300 hover:-translate-y-1 hover:-rotate-1 sm:p-3">
+                <div class="flex min-h-0 flex-1 items-center justify-center">
+                  <img src="https://image.femaledaily.com/dyn/300/remastering-data/production/product/product-1708933579873-" alt="Glad2Glow Blueberry Ceramide Low pH Gel Cleanser" class="h-full w-full object-contain" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="mt-1 text-center leading-tight">
+                  <span class="block truncate text-[10px] font-bold text-charcoal sm:text-xs">Glad2Glow</span>
+                  <span class="block text-[9px] text-charcoal/65 sm:text-[10px]">Cleanser</span>
+                </figcaption>
+              </figure>
+              <figure class="col-span-2 col-start-4 row-start-2 flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/80 bg-white/85 p-2 shadow-lg shadow-emerald-950/10 transition duration-300 hover:-translate-y-1 hover:rotate-1 sm:p-3">
+                <div class="flex min-h-0 flex-1 items-center justify-center">
+                  <img src="https://image.femaledaily.com/dyn/300/images/prod-pics/product_1655285845_Face_Toner_800x800.jpg" alt="Emina Ms. Pimple Acne Solution Face Toner" class="h-full w-full object-contain" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="mt-1 text-center leading-tight">
+                  <span class="block truncate text-[10px] font-bold text-charcoal sm:text-xs">Emina</span>
+                  <span class="block text-[9px] text-charcoal/65 sm:text-[10px]">Toner</span>
+                </figcaption>
+              </figure>
             </div>
           </div>
         </div>
@@ -106,12 +162,12 @@
         <!-- Konten Tentang, Visi & Misi -->
         <div class="lg:col-span-6 space-y-6">
           <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-emerald-800">Tentang Svastha Glow</span>
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald-800">Tentang Gempy Beauty Skincare</span>
             <h1 class="font-heading text-3xl sm:text-5xl font-bold text-charcoal mt-2 leading-tight">
               Platform Terpercaya untuk Perjalanan Skin Journey Anda
             </h1>
             <p class="mt-4 text-sm sm:text-base text-charcoal/75 leading-relaxed">
-              Svastha Glow hadir sebagai destinasi terpercaya bagi para pecinta perawatan kulit di Indonesia. Kami percaya bahwa setiap jenis kulit memiliki keunikan dan kebutuhan tersendiri.
+              Gempy Beauty Skincare hadir sebagai destinasi terpercaya bagi para pecinta perawatan kulit di Indonesia. Kami percaya bahwa setiap jenis kulit memiliki keunikan dan kebutuhan tersendiri.
             </p>
           </div>
 
@@ -151,8 +207,8 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
         <div class="space-y-3">
           <a href="index.html" class="flex items-center gap-2">
-            <div class="w-9 h-9 rounded-full bg-sage text-charcoal font-heading font-bold text-lg flex items-center justify-center">S</div>
-            <span class="font-heading text-xl font-bold tracking-tight text-white">Svastha <span class="text-blush italic font-normal">Glow</span></span>
+            <div class="w-9 h-9 rounded-full bg-sage text-charcoal font-heading font-bold text-lg flex items-center justify-center">G</div>
+            <span class="font-heading text-xl font-bold tracking-tight text-white">Gempy <span class="text-blush italic font-normal">Beauty Skincare</span></span>
           </a>
           <p class="text-xs text-white/70 leading-relaxed">Kurasi skincare 100% original BPOM dan edukasi perawatan kulit terpercaya.</p>
         </div>
@@ -173,7 +229,7 @@
         </div>
       </div>
       <div class="pt-6 text-center text-xs text-white/50">
-        <p>&copy; 2026 Svastha Glow. Hak Cipta Dilindungi Undang-Undang.</p>
+        <p>&copy; 2026 Gempy Beauty Skincare. Hak Cipta Dilindungi Undang-Undang.</p>
       </div>
     </div>
   </footer>
