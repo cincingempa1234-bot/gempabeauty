@@ -14,7 +14,7 @@
     nav { display: flex; gap: 24px; align-items: center; }
     nav a { text-decoration: none; color: var(--gempy-muted); font-size: 14px; font-weight: 500; }
     nav a.active, nav a:hover { color: var(--gempy-forest); font-weight: 700; }
-    .cart-badge { background-color: var(--gempy-gold); padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 13px; color: var(--gempy-ink); }
+    .cart-badge { background-color: var(--gempy-gold); padding: 6px 12px; border: 0; border-radius: 20px; font-weight: bold; font-size: 13px; color: var(--gempy-ink); cursor: pointer; }
     .katalog-section { max-width: 1200px; margin: 50px auto; padding: 0 20px; text-align: center; }
     .sub-title { font-size: 12px; letter-spacing: 2px; color: var(--gempy-forest); font-weight: 600; }
     .main-title { font-size: 32px; font-family: Georgia, serif; margin: 8px 0 12px 0; color: var(--gempy-ink); }
@@ -49,15 +49,18 @@
       <div class="logo-circle">G</div>
       <span class="logo-text">Gempy Beauty Skincare</span>
     </a>
-    <nav>
+    <nav id="mobileMenu">
       <a href="index.html">Beranda</a>
       <a href="produk.html" class="active">Produk Kami</a>
       <a href="artikel.html">Artikel</a>
       <a href="tentang.html">Tentang Kami</a>
       <a href="testimoni.html">Testimoni</a>
-      <a href="hubungi.html">Hubungi Kami</a>
-      <span class="cart-badge">🛒 <span id="jumlah-keranjang">0</span></span>
+      <a href="kontak.html">Hubungi Kami</a>
     </nav>
+    <button id="cartBtn" type="button" class="cart-badge" aria-label="Buka keranjang">🛒 <span id="jumlah-keranjang">0</span></button>
+    <button id="mobileMenuBtn" class="products-menu-toggle" type="button" aria-label="Buka Menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span aria-hidden="true">☰</span>
+    </button>
   </header>
 
   <section class="katalog-section">
@@ -86,14 +89,13 @@
     </div>
     <div>
       <h4>Ikuti Kami</h4>
-      <p>Instagram: @svasthaglow<br>WhatsApp: 0812-3456-7890</p>
+      <p>Instagram: @svasthaglow<br>WhatsApp: 0877-8390-9504</p>
     </div>
   </footer>
 
+  <script src="script.js"></script>
   <script>
-    let totalKeranjang = 0;
-
-    const dataProduk = [
+    const produkKatalog = [
       // 10 CLEANSER
       { kategori: "cleanser", brand: "Wardah", nama: "Vitamin C + 8X NMF Amino Radiant Charge Gel Cleanser", harga: "Rp 34.000", desc: "Gel cleanser dengan vitamin C dan 8X NMF amino untuk membersihkan wajah.", warna: "e8f3ee", gambar: "https://d2jlkn4m127vak.cloudfront.net/medias/products/thumbnail-1722312998.webp" },
       { kategori: "cleanser", brand: "Somethinc", nama: "Low pH Gentle Jelly Cleanser", harga: "Rp 99.000", desc: "Tekstur jelly lembut tanpa membuat kulit terasa kering atau ketarik.", warna: "f3e8ee", gambar: "https://images.somethinc.com/uploads/products/thumbs/500x500/Jelly_Cleanser.jpg" },
@@ -160,8 +162,8 @@
       wadahProduk.innerHTML = "";
 
       const produkTersaring = kategoriDipilih === "semua" 
-        ? dataProduk 
-        : dataProduk.filter(item => item.kategori === kategoriDipilih);
+        ? produkKatalog
+        : produkKatalog.filter(item => item.kategori === kategoriDipilih);
 
       produkTersaring.forEach((produk) => {
         const card = document.createElement("div");
@@ -183,7 +185,7 @@
           </div>
         `;
         card.querySelector(".btn-keranjang").addEventListener("click", () => {
-          tambahKeKeranjang(produk.nama);
+          window.GempyCart.addProduct(produk);
         });
         wadahProduk.appendChild(card);
       });
@@ -193,12 +195,6 @@
       document.querySelectorAll(".btn-kategori").forEach(btn => btn.classList.remove("active"));
       tombolAktif.classList.add("active");
       tampilkanProduk(kategori);
-    }
-
-    function tambahKeKeranjang(namaProduk) {
-      totalKeranjang++;
-      document.getElementById("jumlah-keranjang").innerText = totalKeranjang;
-      alert(`"${namaProduk}" berhasil ditambahkan ke keranjang!`);
     }
 
     window.addEventListener("DOMContentLoaded", () => {

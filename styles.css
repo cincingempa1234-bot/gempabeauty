@@ -60,23 +60,84 @@ html {
   background-color: #1faa56 !important;
 }
 
+.gempy-page > header .products-menu-toggle {
+  display: none;
+  min-width: 42px;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gempy-border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--gempy-ink);
+  font-size: 22px;
+}
+
 @media (max-width: 900px) {
   .gempy-page > header {
-    flex-wrap: wrap;
-    gap: 12px;
+    position: relative;
+    flex-wrap: nowrap;
+    gap: 8px;
     padding: 15px 20px;
   }
 
-  .gempy-page > header nav {
-    flex: 1 1 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px 16px;
+  .gempy-page > header nav#mobileMenu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    z-index: 35;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 12px 20px 18px;
+    border-bottom: 1px solid var(--gempy-sage-deep);
+    background: rgba(251, 248, 243, 0.98);
+    box-shadow: 0 12px 24px rgba(52, 69, 59, 0.1);
+  }
+
+  .gempy-page > header nav#mobileMenu.is-open {
+    display: flex;
+  }
+
+  .gempy-page > header nav#mobileMenu a {
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+
+  .gempy-page > header .products-menu-toggle {
+    display: inline-flex;
+  }
+
+  .gempy-page nav.sticky #mobileMenu.is-open {
+    display: block !important;
+  }
+
+  .gempy-page nav.sticky #mobileMenu a {
+    display: block;
+    border-radius: 8px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .gempy-page nav.sticky #mobileMenuBtn {
+    display: inline-flex !important;
   }
 
   .gempy-page > header .logo-text {
-    font-size: 17px;
+    max-width: min(60vw, 260px);
+    font-size: clamp(15px, 4vw, 17px);
+    line-height: 1.2;
   }
+}
+
+.gempy-page > header nav#mobileMenu a {
+  white-space: nowrap;
+}
+
+.gempy-page nav.sticky #mobileMenuBtn {
+  display: none;
 }
 
 .filter-btn.active {
@@ -452,5 +513,416 @@ html {
 
   .gempy-page #modalArticleCover {
     height: 160px;
+  }
+
+  .gempy-page footer {
+    padding: 40px 0 32px;
+  }
+
+  .gempy-page footer > div {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .gempy-page > a[aria-label="Chat WhatsApp"] {
+    right: 16px !important;
+    bottom: 16px !important;
+    width: 48px !important;
+    height: 48px !important;
+  }
+}
+
+.gempy-cart-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  overflow: hidden;
+  background: transparent;
+  transition: background-color 200ms ease;
+}
+
+.gempy-cart-modal.is-open {
+  background: rgba(52, 69, 59, 0.5);
+}
+
+.gempy-cart-backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+.gempy-cart-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  width: min(28rem, 100vw);
+  height: 100vh;
+  height: 100dvh;
+  flex-direction: column;
+  background: #fff;
+  box-shadow: 0 16px 48px rgba(52, 69, 59, 0.2);
+  transform: translateX(100%);
+  transition: transform 220ms ease;
+}
+
+.gempy-cart-panel.is-open {
+  transform: translateX(0);
+}
+
+.gempy-cart-shell {
+  display: flex;
+  min-height: 0;
+  height: 100%;
+  flex-direction: column;
+}
+
+.gempy-cart-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e4e9e1;
+  color: #34453b;
+  font-weight: 700;
+}
+
+.gempy-cart-heading h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+}
+
+.gempy-cart-heading button {
+  border: 0;
+  background: transparent;
+  color: #34453b;
+  font-size: 27px;
+  line-height: 1;
+}
+
+.gempy-cart-items {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 20px 24px;
+}
+
+.gempy-cart-empty {
+  margin: 12px 0;
+  color: #70776f;
+  line-height: 1.6;
+}
+
+.gempy-cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e4e9e1;
+}
+
+.gempy-cart-item-details {
+  min-width: 0;
+}
+
+.gempy-cart-item h3 {
+  margin: 0 0 5px;
+  color: #34453b;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.gempy-cart-unit-price,
+.gempy-cart-subtotal {
+  margin: 4px 0 0;
+  color: #70776f;
+  font-size: 12px;
+}
+
+.gempy-cart-subtotal {
+  color: #405a48;
+  font-weight: 700;
+}
+
+.gempy-cart-controls {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.gempy-quantity-button,
+.gempy-remove-button {
+  min-width: 32px;
+  min-height: 32px;
+  border: 1px solid #d3e1d5;
+  border-radius: 8px;
+  background: #fff;
+  color: #34453b;
+  font-weight: 700;
+}
+
+.gempy-cart-quantity {
+  min-width: 18px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.gempy-remove-button {
+  border-color: transparent;
+  color: #9a4848;
+  font-size: 12px;
+}
+
+.gempy-cart-footer {
+  padding: 20px 24px;
+  border-top: 1px solid #e4e9e1;
+  background: #fbf8f3;
+}
+
+.gempy-cart-total,
+.gempy-checkout-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: #34453b;
+  font-weight: 700;
+}
+
+.gempy-cart-total strong,
+.gempy-checkout-total strong {
+  color: #3f5b47;
+  white-space: nowrap;
+}
+
+.gempy-checkout-button,
+.gempy-checkout-submit,
+.gempy-product-add {
+  border: 0;
+  border-radius: 10px;
+  background: #d7bc91;
+  color: #34453b;
+  padding: 12px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.gempy-product-add.gempy-detail-add {
+  width: auto;
+  margin: 20px 0 0;
+}
+
+.gempy-checkout-button {
+  width: 100%;
+  padding: 14px 16px;
+}
+
+.gempy-checkout-button:hover,
+.gempy-checkout-submit:hover,
+.gempy-product-add:hover {
+  background: #c9aa7a;
+}
+
+.gempy-checkout-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.gempy-product-add {
+  display: block;
+  width: calc(100% - 40px);
+  margin: 0 20px 20px;
+}
+
+.gempy-checkout-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  overflow-y: auto;
+  place-items: center;
+  padding: 20px;
+}
+
+.gempy-checkout-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(52, 69, 59, 0.58);
+}
+
+.gempy-checkout-panel {
+  position: relative;
+  width: min(600px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  border-radius: 20px;
+  background: #fff;
+  padding: 24px;
+  box-shadow: 0 24px 70px rgba(31, 45, 37, 0.28);
+}
+
+.gempy-checkout-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.gempy-checkout-heading h2 {
+  margin: 0;
+  color: #34453b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+}
+
+.gempy-checkout-eyebrow {
+  margin: 0 0 4px;
+  color: #49664f;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.gempy-checkout-close {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: #e7efe8;
+  color: #34453b;
+  font-size: 25px;
+}
+
+.gempy-checkout-summary {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  background: #f7f8f4;
+  padding: 14px;
+}
+
+.gempy-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  color: #566158;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.gempy-summary-row strong {
+  flex: 0 0 auto;
+  color: #34453b;
+}
+
+.gempy-checkout-form {
+  display: grid;
+  gap: 14px;
+}
+
+.gempy-checkout-form label {
+  display: grid;
+  gap: 6px;
+  color: #34453b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.gempy-checkout-form label span {
+  display: inline;
+  color: #70776f;
+  font-weight: 400;
+}
+
+.gempy-checkout-form input,
+.gempy-checkout-form textarea {
+  width: 100%;
+  border: 1px solid #d3e1d5;
+  border-radius: 9px;
+  background: #fff;
+  padding: 11px 12px;
+  color: #34453b;
+  font: inherit;
+  font-size: 16px;
+}
+
+.gempy-page input,
+.gempy-page textarea,
+.gempy-page select {
+  max-width: 100%;
+  font-size: max(16px, 1em);
+}
+
+.gempy-checkout-form input:focus,
+.gempy-checkout-form textarea:focus {
+  outline: 2px solid rgba(73, 102, 79, 0.25);
+  border-color: #49664f;
+}
+
+.gempy-checkout-form textarea {
+  resize: vertical;
+}
+
+.gempy-checkout-total {
+  margin: 4px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid #e4e9e1;
+}
+
+.gempy-checkout-notice {
+  margin: -4px 0 0;
+  color: #70776f;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.gempy-checkout-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.gempy-checkout-back {
+  border: 1px solid #d3e1d5;
+  border-radius: 10px;
+  background: #fff;
+  color: #34453b;
+  padding: 12px 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 520px) {
+  .gempy-cart-item {
+    flex-direction: column;
+  }
+
+  .gempy-cart-controls {
+    align-self: flex-start;
+  }
+
+  .gempy-checkout-modal {
+    align-items: end;
+    padding: 10px;
+  }
+
+  .gempy-checkout-panel {
+    max-height: calc(100vh - 20px);
+    border-radius: 18px;
+    padding: 20px 16px;
+  }
+
+  .gempy-checkout-actions {
+    flex-direction: column-reverse;
+  }
+
+  .gempy-checkout-actions button {
+    width: 100%;
   }
 }

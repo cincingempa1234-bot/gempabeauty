@@ -212,6 +212,391 @@ const dataProduk = [
       }
     ];
 
+const CART_STORAGE_KEY = "gempyBeautyCart";
+const WHATSAPP_ADMIN = "087783909504";
+const WHATSAPP_ADMIN_INTERNATIONAL = `62${WHATSAPP_ADMIN.slice(1)}`;
+const formatRupiah = amount => `Rp ${new Intl.NumberFormat("id-ID").format(amount)}`;
+
+function parseProductPrice(price) {
+  const amount = Number(String(price).replace(/\D/g, ""));
+  return Number.isSafeInteger(amount) && amount > 0 ? amount : 0;
+}
+
+function loadCart() {
+  try {
+    const savedCart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
+    if (!Array.isArray(savedCart)) throw new TypeError("Format keranjang bukan array.");
+    return savedCart.filter(item =>
+      item && typeof item.id === "string" && typeof item.name === "string" &&
+      Number.isSafeInteger(item.price) && item.price > 0 &&
+      Number.isSafeInteger(item.quantity) && item.quantity > 0
+    ).map(item => ({ ...item, quantity: Math.min(item.quantity, 99) }));
+  } catch (error) {
+    console.error("Keranjang tidak dapat dibaca dari penyimpanan lokal.", error);
+    return [];
+  }
+}
+
+let cartItems = loadCart();
+
+function saveCart() {
+  try {
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
+  } catch (error) {
+    console.error("Keranjang tidak dapat disimpan ke penyimpanan lokal.", error);
+    alert("Keranjang gagal disimpan. Periksa ruang penyimpanan browser Anda.");
+  }
+}
+
+function cartQuantity() {
+  return cartItems.reduce((total, item) => total + item.quantity, 0);
+}
+
+function cartTotal() {
+  return cartItems.reduce((total, item) => total + item.price * item.quantity, 0);
+}
+
+function makeElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function ensureCartMarkup() {
+  if (!document.getElementById("cartModal")) {
+    document.body.insertAdjacentHTML("beforeend", `
+      <div id="cartModal" class="gempy-cart-modal hidden" role="dialog" aria-modal="true" aria-labelledby="gempyCartTitle">
+        <div id="cartBackdrop" class="gempy-cart-backdrop"></div>
+        <aside id="cartPanel" class="gempy-cart-panel" aria-label="Keranjang Belanja">
+          <div class="gempy-cart-heading"><h2 id="gempyCartTitle">Keranjang Belanja</h2><button id="closeCartBtn" type="button" aria-label="Tutup keranjang">×</button></div>
+          <div id="cartItemsContainer" class="gempy-cart-items"></div>
+          <div class="gempy-cart-footer"><div class="gempy-cart-total"><span>Total Pembayaran</span><strong id="cartTotalPrice">Rp 0</strong></div><button id="checkoutBtn" class="gempy-checkout-button" type="button">Lanjut ke Checkout</button></div>
+        </aside>
+      </div>
+    `);
+  }
+
+  const modal = document.getElementById("cartModal");
+  const panel = document.getElementById("cartPanel");
+  const backdrop = document.getElementById("cartBackdrop");
+  const items = document.getElementById("cartItemsContainer");
+  const closeButton = document.getElementById("closeCartBtn");
+  const checkoutButton = document.getElementById("checkoutBtn");
+  modal.classList.add("gempy-cart-modal");
+  panel.classList.add("gempy-cart-panel");
+  backdrop.classList.add("gempy-cart-backdrop");
+  items.classList.add("gempy-cart-items");
+  if (closeButton.parentElement) closeButton.parentElement.classList.add("gempy-cart-heading");
+  if (checkoutButton.parentElement) checkoutButton.parentElement.classList.add("gempy-cart-footer");
+  const shell = panel.querySelector("#cartItemsContainer") ? null : panel.firstElementChild;
+  if (shell) shell.classList.add("gempy-cart-shell");
+}
+
+function updateCartBadge() {
+  const count = cartQuantity();
+  ["cartCount", "jumlah-keranjang"].forEach(id => {
+    const badge = document.getElementById(id);
+    if (badge) badge.textContent = String(count);
+  });
+}
+
+function renderCart() {
+  const container = document.getElementById("cartItemsContainer");
+  const total = document.getElementById("cartTotalPrice");
+  const checkoutButton = document.getElementById("checkoutBtn");
+  if (!container || !total || !checkoutButton) return;
+
+  container.replaceChildren();
+  if (!cartItems.length) {
+    container.appendChild(makeElement("p", "gempy-cart-empty", "Keranjang masih kosong. Silakan pilih produk terlebih dahulu."));
+  } else {
+    cartItems.forEach(item => {
+      const row = makeElement("article", "gempy-cart-item");
+      const details = makeElement("div", "gempy-cart-item-details");
+      details.append(
+        makeElement("h3", "", item.name),
+        makeElement("p", "gempy-cart-unit-price", `${formatRupiah(item.price)} / item`),
+        makeElement("p", "gempy-cart-subtotal", `Subtotal: ${formatRupiah(item.price * item.quantity)}`)
+      );
+      const controls = makeElement("div", "gempy-cart-controls");
+      const decrease = makeElement("button", "gempy-quantity-button", "−");
+      decrease.type = "button";
+      decrease.dataset.cartAction = "decrease";
+      decrease.dataset.cartId = item.id;
+      decrease.setAttribute("aria-label", `Kurangi jumlah ${item.name}`);
+      const quantity = makeElement("span", "gempy-cart-quantity", String(item.quantity));
+      const increase = makeElement("button", "gempy-quantity-button", "+");
+      increase.type = "button";
+      increase.dataset.cartAction = "increase";
+      increase.dataset.cartId = item.id;
+      increase.setAttribute("aria-label", `Tambah jumlah ${item.name}`);
+      const remove = makeElement("button", "gempy-remove-button", "Hapus");
+      remove.type = "button";
+      remove.dataset.cartAction = "remove";
+      remove.dataset.cartId = item.id;
+      controls.append(decrease, quantity, increase, remove);
+      row.append(details, controls);
+      container.appendChild(row);
+    });
+  }
+
+  total.textContent = formatRupiah(cartTotal());
+  checkoutButton.disabled = cartItems.length === 0;
+  updateCartBadge();
+}
+
+function openCart() {
+  const modal = document.getElementById("cartModal");
+  if (!modal) return;
+  renderCart();
+  modal.classList.remove("hidden");
+  document.body.classList.add("overflow-hidden");
+  requestAnimationFrame(() => {
+    modal.classList.add("is-open");
+    const panel = document.getElementById("cartPanel");
+    if (panel) panel.classList.add("is-open");
+  });
+}
+
+function closeCart() {
+  const modal = document.getElementById("cartModal");
+  if (!modal) return;
+  modal.classList.remove("is-open");
+  const panel = document.getElementById("cartPanel");
+  if (panel) panel.classList.remove("is-open");
+  document.body.classList.remove("overflow-hidden");
+  window.setTimeout(() => modal.classList.add("hidden"), 220);
+}
+
+function addProductToCart(product) {
+  const price = parseProductPrice(product.harga || product.price);
+  const name = product.nama || product.name;
+  if (!name || !price) {
+    console.error("Produk tidak dapat ditambahkan karena nama atau harganya tidak valid.", product);
+    return;
+  }
+
+  const id = `${product.brand || ""}:${name}`;
+  const existing = cartItems.find(item => item.id === id);
+  if (existing) {
+    existing.quantity = Math.min(existing.quantity + 1, 99);
+  } else {
+    cartItems.push({
+      id,
+      name,
+      brand: product.brand || "",
+      price,
+      quantity: 1
+    });
+  }
+  saveCart();
+  renderCart();
+}
+
+function createCheckoutModal() {
+  if (document.getElementById("checkoutModal")) return;
+  document.body.insertAdjacentHTML("beforeend", `
+    <div id="checkoutModal" class="gempy-checkout-modal hidden" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" aria-hidden="true">
+      <div class="gempy-checkout-backdrop" data-checkout-close></div>
+      <section class="gempy-checkout-panel">
+        <div class="gempy-checkout-heading"><div><p class="gempy-checkout-eyebrow">PESANAN ANDA</p><h2 id="checkoutTitle">Checkout</h2></div><button type="button" class="gempy-checkout-close" aria-label="Tutup checkout" data-checkout-close>×</button></div>
+        <div id="checkoutSummary" class="gempy-checkout-summary"></div>
+        <form id="checkoutForm" class="gempy-checkout-form">
+          <label>Nama lengkap<input name="name" type="text" autocomplete="name" required maxlength="100"></label>
+          <label>Nomor WhatsApp<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Contoh: 081234567890" required maxlength="20"></label>
+          <label>Alamat lengkap<textarea name="address" autocomplete="street-address" rows="3" required maxlength="500"></textarea></label>
+          <label>Catatan pesanan <span>(opsional)</span><textarea name="notes" rows="2" maxlength="500"></textarea></label>
+          <p class="gempy-checkout-total">Total pembayaran <strong id="checkoutTotal">Rp 0</strong></p>
+          <p class="gempy-checkout-notice">Pesanan akan dibuka di WhatsApp admin. Tekan tombol kirim di WhatsApp untuk mengirim pesanan.</p>
+          <div class="gempy-checkout-actions"><button type="button" class="gempy-checkout-back" id="backToCartBtn">Kembali ke keranjang</button><button type="submit" class="gempy-checkout-submit">Pesan melalui WhatsApp</button></div>
+        </form>
+      </section>
+    </div>
+  `);
+}
+
+function renderCheckoutSummary() {
+  const summary = document.getElementById("checkoutSummary");
+  const total = document.getElementById("checkoutTotal");
+  if (!summary || !total) return;
+  summary.replaceChildren();
+  cartItems.forEach(item => {
+    const line = makeElement("div", "gempy-summary-row");
+    line.append(
+      makeElement("span", "", `${item.name} × ${item.quantity} (${formatRupiah(item.price)} / item)`),
+      makeElement("strong", "", formatRupiah(item.price * item.quantity))
+    );
+    summary.appendChild(line);
+  });
+  total.textContent = formatRupiah(cartTotal());
+}
+
+function openCheckout() {
+  if (!cartItems.length) return;
+  renderCheckoutSummary();
+  closeCart();
+  const modal = document.getElementById("checkoutModal");
+  modal.classList.remove("hidden");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("overflow-hidden");
+  modal.querySelector('[name="name"]').focus();
+}
+
+function closeCheckout() {
+  const modal = document.getElementById("checkoutModal");
+  if (!modal) return;
+  modal.classList.add("hidden");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("overflow-hidden");
+}
+
+function submitCheckout(event) {
+  event.preventDefault();
+  if (!cartItems.length) return;
+
+  const formData = new FormData(event.currentTarget);
+  const customer = {
+    name: String(formData.get("name")).trim(),
+    phone: String(formData.get("phone")).trim(),
+    address: String(formData.get("address")).trim(),
+    notes: String(formData.get("notes")).trim()
+  };
+  const phoneDigits = customer.phone.replace(/\D/g, "");
+  const nameField = event.currentTarget.elements.name;
+  const phoneField = event.currentTarget.elements.phone;
+  const addressField = event.currentTarget.elements.address;
+  nameField.setCustomValidity(customer.name ? "" : "Masukkan nama lengkap.");
+  addressField.setCustomValidity(customer.address ? "" : "Masukkan alamat lengkap.");
+  if (!customer.name) {
+    nameField.reportValidity();
+    return;
+  }
+  if (!/^[+0-9\s()-]+$/.test(customer.phone) || phoneDigits.length < 8 || phoneDigits.length > 15) {
+    phoneField.setCustomValidity("Masukkan nomor WhatsApp yang valid (8–15 digit).");
+    phoneField.reportValidity();
+    return;
+  }
+  phoneField.setCustomValidity("");
+  if (!customer.address) {
+    addressField.reportValidity();
+    return;
+  }
+
+  const orderLines = cartItems.map((item, index) =>
+    `${index + 1}. ${item.name}\n   ${item.quantity} × ${formatRupiah(item.price)} = ${formatRupiah(item.price * item.quantity)}`
+  );
+  const message = [
+    "PESANAN BARU — Gempy Beauty Skincare",
+    "",
+    ...orderLines,
+    "",
+    `Total pembayaran: ${formatRupiah(cartTotal())}`,
+    "",
+    "DATA PEMBELI",
+    `Nama: ${customer.name}`,
+    `WhatsApp: ${customer.phone}`,
+    `Alamat: ${customer.address}`,
+    `Catatan: ${customer.notes || "-"}`
+  ].join("\n");
+  const whatsappUrl = `https://wa.me/${WHATSAPP_ADMIN_INTERNATIONAL}?text=${encodeURIComponent(message)}`;
+  const whatsappWindow = window.open(whatsappUrl, "_blank");
+  if (whatsappWindow) whatsappWindow.opener = null;
+  else window.location.assign(whatsappUrl);
+}
+
+function initializeCart() {
+  ensureCartMarkup();
+  createCheckoutModal();
+  renderCart();
+
+  const cartButton = document.getElementById("cartBtn");
+  if (cartButton) cartButton.addEventListener("click", openCart);
+  document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+  document.getElementById("cartBackdrop").addEventListener("click", closeCart);
+  document.getElementById("checkoutBtn").addEventListener("click", openCheckout);
+  document.getElementById("cartItemsContainer").addEventListener("click", event => {
+    const button = event.target.closest("[data-cart-action]");
+    if (!button) return;
+    const item = cartItems.find(cartItem => cartItem.id === button.dataset.cartId);
+    if (!item) return;
+    if (button.dataset.cartAction === "increase") item.quantity = Math.min(item.quantity + 1, 99);
+    if (button.dataset.cartAction === "decrease") item.quantity -= 1;
+    if (button.dataset.cartAction === "remove" || item.quantity <= 0) {
+      cartItems = cartItems.filter(cartItem => cartItem.id !== item.id);
+    }
+    saveCart();
+    renderCart();
+  });
+
+  const checkoutForm = document.getElementById("checkoutForm");
+  checkoutForm.addEventListener("submit", submitCheckout);
+  ["name", "phone", "address"].forEach(fieldName => {
+    checkoutForm.elements[fieldName].addEventListener("input", event => {
+      event.currentTarget.setCustomValidity("");
+    });
+  });
+  document.getElementById("backToCartBtn").addEventListener("click", () => {
+    closeCheckout();
+    openCart();
+  });
+  document.getElementById("checkoutModal").addEventListener("click", event => {
+    if (event.target.closest("[data-checkout-close]")) closeCheckout();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    if (!document.getElementById("checkoutModal").classList.contains("hidden")) closeCheckout();
+    else if (!document.getElementById("cartModal").classList.contains("hidden")) closeCart();
+  });
+
+  window.GempyCart = {
+    addProduct: addProductToCart,
+    open: openCart
+  };
+}
+
+function initializeMobileMenu() {
+  const button = document.getElementById("mobileMenuBtn");
+  const menu = document.getElementById("mobileMenu");
+  if (!button || !menu) return;
+
+  const icon = button.querySelector("i, span[aria-hidden='true']");
+  const closeMenu = () => {
+    menu.classList.remove("is-open");
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-label", "Buka Menu");
+    if (icon) {
+      if (icon.tagName === "SPAN") icon.textContent = "☰";
+      else icon.className = "fa-solid fa-bars text-xl";
+    }
+  };
+
+  button.setAttribute("aria-expanded", "false");
+  button.addEventListener("click", () => {
+    const isOpen = !menu.classList.contains("is-open");
+    menu.classList.toggle("is-open", isOpen);
+    button.setAttribute("aria-expanded", String(isOpen));
+    button.setAttribute("aria-label", isOpen ? "Tutup Menu" : "Buka Menu");
+    if (icon) {
+      if (icon.tagName === "SPAN") icon.textContent = isOpen ? "×" : "☰";
+      else icon.className = `fa-solid ${isOpen ? "fa-xmark" : "fa-bars"} text-xl`;
+    }
+  });
+  menu.addEventListener("click", event => {
+    if (event.target.closest("a")) closeMenu();
+  });
+  document.addEventListener("click", event => {
+    if (!menu.classList.contains("is-open")) return;
+    if (!menu.contains(event.target) && !button.contains(event.target)) closeMenu();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMenu();
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 900) closeMenu();
+  });
+}
+
 function renderProductImage(product, className) {
   if (product.gambar) {
     return `<img class="${className} object-contain" src="${product.gambar}" alt="${product.brand} ${product.nama}" loading="lazy" decoding="async">`;
@@ -240,8 +625,14 @@ function renderFeaturedProducts() {
           <p class="mt-3 font-bold text-emerald-800">${product.harga}</p>
         </div>
       </a>
+      <button type="button" class="gempy-product-add" data-product-index="${index}">Tambah ke Keranjang</button>
     </article>
   `).join("");
+
+  grid.addEventListener("click", event => {
+    const button = event.target.closest("[data-product-index]");
+    if (button) addProductToCart(dataProduk[Number(button.dataset.productIndex)]);
+  });
 }
 
 function renderProductDetail() {
@@ -269,10 +660,13 @@ function renderProductDetail() {
         <h1 class="mt-3 font-heading text-3xl font-bold text-charcoal">${product.nama}</h1>
         <p class="mt-5 leading-relaxed text-charcoal/75">${product.desc}</p>
         <p class="mt-7 text-2xl font-bold text-emerald-800">${product.harga}</p>
+        <button type="button" class="gempy-product-add gempy-detail-add" data-detail-product="${encodeURIComponent(product.nama)}">Tambah ke Keranjang</button>
         <a href="produk.html" class="mt-8 inline-flex w-fit rounded-full bg-charcoal px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-900">Lihat katalog</a>
       </div>
     </article>
   `;
+  const addButton = container.querySelector("[data-detail-product]");
+  addButton.addEventListener("click", () => addProductToCart(product));
 }
 
 function initializeArticles() {
@@ -350,6 +744,8 @@ function initializeArticles() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  initializeCart();
+  initializeMobileMenu();
   renderFeaturedProducts();
   renderProductDetail();
   initializeArticles();
