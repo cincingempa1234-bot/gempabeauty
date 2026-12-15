@@ -789,6 +789,22 @@ function initializeComplaintForm() {
       console.error("Pengaduan tidak dapat disimpan ke penyimpanan lokal.", error);
     }
 
+    const complaintMessage = [
+      "Halo Gempy Beauty Skincare, saya ingin menyampaikan pengaduan.",
+      `Nomor tiket: ${complaint.ticketId}`,
+      `Nama: ${complaint.name}`,
+      `Email: ${complaint.email}`,
+      `Nomor WhatsApp: ${complaint.whatsapp}`,
+      `Nomor pesanan: ${complaint.orderNumber || "-"}`,
+      `Kategori: ${complaint.category}`,
+      `Subjek: ${complaint.subject}`,
+      "",
+      "Detail pengaduan:",
+      complaint.message
+    ].join("\n");
+    const whatsappUrl = `https://wa.me/6287783909504?text=${encodeURIComponent(complaintMessage)}`;
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
     ticketId.textContent = generatedTicket;
     success.classList.remove("hidden");
     success.setAttribute("tabindex", "-1");
