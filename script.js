@@ -743,10 +743,65 @@ function initializeArticles() {
   });
 }
 
+function initializeComplaintForm() {
+  const form = document.getElementById("complaintForm");
+  if (!form) return;
+
+  const success = document.getElementById("complaintSuccess");
+  const ticketId = document.getElementById("complaintTicketId");
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const data = new FormData(form);
+    const date = new Date();
+    const datePart = [
+      date.getFullYear(),
+      String(date.getMonth() + 1).padStart(2, "0"),
+      String(date.getDate()).padStart(2, "0")
+    ].join("");
+    const randomPart = Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, "0");
+    const generatedTicket = `GPB-${datePart}-${randomPart}`;
+
+    const complaint = {
+      ticketId: generatedTicket,
+      name: data.get("name"),
+      email: data.get("email"),
+      whatsapp: data.get("whatsapp"),
+      orderNumber: data.get("orderNumber"),
+      category: data.get("category"),
+      subject: data.get("subject"),
+      message: data.get("message"),
+      createdAt: date.toISOString()
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem("gempy_complaints") || "[]");
+      const complaints = Array.isArray(saved) ? saved : [];
+      complaints.push(complaint);
+      localStorage.setItem("gempy_complaints", JSON.stringify(complaints));
+    } catch (error) {
+      console.error("Pengaduan tidak dapat disimpan ke penyimpanan lokal.", error);
+    }
+
+    ticketId.textContent = generatedTicket;
+    success.classList.remove("hidden");
+    success.setAttribute("tabindex", "-1");
+    success.focus();
+    form.reset();
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initializeCart();
   initializeMobileMenu();
   renderFeaturedProducts();
   renderProductDetail();
   initializeArticles();
+  initializeComplaintForm();
 });

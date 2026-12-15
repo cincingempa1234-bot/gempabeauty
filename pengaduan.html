@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengaduan Pelanggan - Gempy Beauty Skincare</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sage: '#E7EFE8',
+            offwhite: '#FBF8F3',
+            blush: '#EAD4CA',
+            charcoal: '#34453B'
+          },
+          fontFamily: {
+            heading: ['Playfair Display', 'serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="gempy-page bg-offwhite text-charcoal font-body antialiased flex min-h-screen flex-col">
+
+  <nav class="sticky top-0 z-30 border-b border-sage/60 bg-offwhite/90 backdrop-blur-md">
+    <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="flex h-10 w-10 items-center justify-center rounded-full border border-charcoal/10 bg-sage font-heading text-xl font-bold">G</div>
+        <span class="font-heading text-xl font-bold tracking-tight">Gempy <span class="font-normal italic text-emerald-800">Beauty Skincare</span></span>
+      </a>
+
+      <div class="hidden items-center gap-6 font-medium md:flex lg:gap-8">
+        <a href="index.html" class="text-sm hover:text-emerald-800">Beranda</a>
+        <a href="produk.html" class="text-sm hover:text-emerald-800">Produk Kami</a>
+        <a href="artikel.html" class="text-sm hover:text-emerald-800">Artikel</a>
+        <a href="tentang.html" class="text-sm hover:text-emerald-800">Tentang Kami</a>
+        <a href="testimoni.html" class="text-sm hover:text-emerald-800">Testimoni</a>
+        <a href="kontak.html" class="text-sm hover:text-emerald-800">Hubungi Kami</a>
+        <a href="pengaduan.html" class="text-sm font-semibold text-emerald-800">Pengaduan</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button id="cartBtn" type="button" class="relative rounded-full p-2.5 hover:bg-sage/50" aria-label="Keranjang Belanja">
+          <i class="fa-solid fa-bag-shopping text-xl"></i>
+          <span id="cartCount" class="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-amber-500 text-[10px] font-bold text-white">0</span>
+        </button>
+        <button id="mobileMenuBtn" type="button" class="rounded-lg p-2 md:hidden" aria-label="Buka Menu" aria-expanded="false">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden border-t border-sage/60 px-4 pb-6 pt-2 md:hidden">
+      <a href="index.html" class="block rounded-lg px-3 py-2 text-sm hover:bg-sage/40">Beranda</a>
+      <a href="produk.html" class="block rounded-lg px-3 py-2 text-sm hover:bg-sage/40">Produk Kami</a>
+      <a href="artikel.html" class="block rounded-lg px-3 py-2 text-sm hover:bg-sage/40">Artikel</a>
+      <a href="tentang.html" class="block rounded-lg px-3 py-2 text-sm hover:bg-sage/40">Tentang Kami</a>
+      <a href="testimoni.html" class="block rounded-lg px-3 py-2 text-sm hover:bg-sage/40">Testimoni</a>
+      <a href="kontak.html" class="block rounded-lg px-3 py-2 text-sm hover:bg-sage/40">Hubungi Kami</a>
+      <a href="pengaduan.html" class="block rounded-lg bg-sage/50 px-3 py-2 text-sm font-semibold text-emerald-800">Pengaduan Pelanggan</a>
+    </div>
+  </nav>
+
+  <main class="flex-1 py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-800">Layanan Aduan Pelanggan</span>
+        <h1 class="mt-2 font-heading text-3xl font-bold sm:text-5xl">Kami Siap Mendengar Keluhan Anda</h1>
+        <p class="mt-4 leading-relaxed text-charcoal/70">Sampaikan kendala produk, pesanan, pengiriman, atau pembayaran. Lengkapi informasi agar tim kami dapat membantu lebih cepat.</p>
+      </div>
+
+      <div class="grid gap-8 lg:grid-cols-[0.72fr_1.28fr]">
+        <aside class="space-y-4">
+          <div class="rounded-2xl border border-sage bg-white p-6 shadow-sm">
+            <div class="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-sage text-emerald-800">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h2 class="font-heading text-lg font-bold">Data Anda Aman</h2>
+            <p class="mt-2 text-sm leading-relaxed text-charcoal/65">Informasi hanya digunakan untuk proses penanganan pengaduan dan layanan pelanggan.</p>
+          </div>
+          <div class="rounded-2xl border border-sage bg-white p-6 shadow-sm">
+            <div class="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-sage text-emerald-800">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <h2 class="font-heading text-lg font-bold">Waktu Respons</h2>
+            <p class="mt-2 text-sm leading-relaxed text-charcoal/65">Tim kami akan meninjau pengaduan pada jam operasional Senin-Sabtu.</p>
+          </div>
+        </aside>
+
+        <div class="rounded-3xl border border-sage bg-white p-6 shadow-md sm:p-8">
+          <div id="complaintSuccess" class="mb-6 hidden rounded-2xl border border-emerald-700/20 bg-emerald-100 p-5 text-charcoal" role="status">
+            <div class="flex items-start gap-3">
+              <i class="fa-solid fa-circle-check mt-1 text-emerald-700"></i>
+              <div>
+                <p class="font-bold">Pengaduan berhasil dikirim</p>
+                <p class="mt-1 text-sm">Nomor tiket Anda: <strong id="complaintTicketId"></strong>. Simpan nomor ini untuk tindak lanjut.</p>
+              </div>
+            </div>
+          </div>
+
+          <form id="complaintForm" class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="complaintName" class="mb-2 block text-xs font-bold uppercase">Nama Lengkap</label>
+              <input id="complaintName" name="name" type="text" required placeholder="Nama Anda" class="w-full rounded-xl border border-sage px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700/30">
+            </div>
+            <div>
+              <label for="complaintEmail" class="mb-2 block text-xs font-bold uppercase">Email</label>
+              <input id="complaintEmail" name="email" type="email" required placeholder="nama@email.com" class="w-full rounded-xl border border-sage px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700/30">
+            </div>
+            <div>
+              <label for="complaintWhatsapp" class="mb-2 block text-xs font-bold uppercase">Nomor WhatsApp</label>
+              <input id="complaintWhatsapp" name="whatsapp" type="tel" required pattern="[0-9+ ()-]{9,20}" placeholder="08xxxxxxxxxx" class="w-full rounded-xl border border-sage px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700/30">
+            </div>
+            <div>
+              <label for="complaintOrder" class="mb-2 block text-xs font-bold uppercase">Nomor Pesanan <span class="normal-case text-charcoal/50">(opsional)</span></label>
+              <input id="complaintOrder" name="orderNumber" type="text" placeholder="Contoh: GPB-00123" class="w-full rounded-xl border border-sage px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700/30">
+            </div>
+            <div>
+              <label for="complaintCategory" class="mb-2 block text-xs font-bold uppercase">Kategori Aduan</label>
+              <select id="complaintCategory" name="category" required class="w-full rounded-xl border border-sage bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700/30">
+                <option value="">Pilih kategori</option>
+                <option>Produk</option>
+                <option>Pesanan</option>
+                <option>Pengiriman</option>
+                <option>Pembayaran</option>
+                <option>Pelayanan</option>
+                <option>Lainnya</option>
+              </select>
+            </div>
+            <div>
+              <label for="complaintSubject" class="mb-2 block text-xs font-bold uppercase">Subjek</label>
+              <input id="complaintSubject" name="subject" type="text" required minlength="5" maxlength="100" placeholder="Ringkasan keluhan" class="w-full rounded-xl border border-sage px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700/30">
+            </div>
+            <div class="sm:col-span-2">
+              <label for="complaintMessage" class="mb-2 block text-xs font-bold uppercase">Deskripsi Pengaduan</label>
+              <textarea id="complaintMessage" name="message" required minlength="20" maxlength="1500" rows="6" placeholder="Jelaskan kronologi, tanggal kejadian, dan informasi pendukung..." class="w-full rounded-xl border border-sage px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700/30"></textarea>
+            </div>
+            <div class="sm:col-span-2">
+              <button type="submit" class="w-full rounded-xl bg-charcoal px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-emerald-900">
+                Kirim Pengaduan
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mt-auto bg-charcoal py-8 text-white">
+    <div class="mx-auto max-w-7xl px-4 text-center text-xs text-white/60 sm:px-6 lg:px-8">
+      &copy; 2026 Gempy Beauty Skincare. Hak Cipta Dilindungi Undang-Undang.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
