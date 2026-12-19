@@ -124,6 +124,23 @@
               <label for="complaintOrder" class="mb-2 block text-xs font-bold uppercase">Nomor Pesanan <span class="normal-case text-charcoal/50">(opsional)</span></label>
               <input id="complaintOrder" name="orderNumber" type="text" placeholder="Contoh: GPB-00123" class="w-full rounded-xl border border-sage px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700/30">
             </div>
+            <section class="complaint-product-picker sm:col-span-2" aria-labelledby="complaintProductsTitle">
+              <div class="complaint-product-heading">
+                <div>
+                  <h2 id="complaintProductsTitle"><i class="fa-solid fa-box-open" aria-hidden="true"></i> Produk yang ingin diadukan</h2>
+                  <p>Pilih satu atau beberapa produk. Bagian ini opsional.</p>
+                </div>
+                <span id="complaintProductCount" class="complaint-product-count" aria-live="polite">0 dipilih</span>
+              </div>
+              <div id="complaintProductFilters" class="complaint-product-filters" aria-label="Filter kategori produk"></div>
+              <div id="complaintProductGrid" class="complaint-product-grid" aria-label="Daftar produk"></div>
+              <div class="complaint-selected-wrap">
+                <span class="complaint-selected-label">Produk dipilih:</span>
+                <div id="complaintSelectedProducts" class="complaint-selected-products">
+                  <span class="complaint-selection-empty">Belum ada produk dipilih</span>
+                </div>
+              </div>
+            </section>
             <div>
               <label for="complaintCategory" class="mb-2 block text-xs font-bold uppercase">Kategori Aduan</label>
               <select id="complaintCategory" name="category" required class="w-full rounded-xl border border-sage bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700/30">

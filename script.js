@@ -743,10 +743,11 @@ function initializeArticles() {
   });
 }
 
-function initializeComplaintForm() {
+function initializeComplaintForm(productPicker) {
   const form = document.getElementById("complaintForm");
   if (!form) return;
 
+  const selectedProducts = productPicker ? productPicker.selectedProducts : new Set();
   const success = document.getElementById("complaintSuccess");
   const ticketId = document.getElementById("complaintTicketId");
 
@@ -775,6 +776,7 @@ function initializeComplaintForm() {
       whatsapp: data.get("whatsapp"),
       orderNumber: data.get("orderNumber"),
       category: data.get("category"),
+      products: Array.from(selectedProducts, index => dataProduk[index].nama),
       subject: data.get("subject"),
       message: data.get("message"),
       createdAt: date.toISOString()
@@ -797,6 +799,7 @@ function initializeComplaintForm() {
       `Nomor WhatsApp: ${complaint.whatsapp}`,
       `Nomor pesanan: ${complaint.orderNumber || "-"}`,
       `Kategori: ${complaint.category}`,
+      `Produk yang diadukan: ${complaint.products.length ? complaint.products.join(", ") : "-"}`,
       `Subjek: ${complaint.subject}`,
       "",
       "Detail pengaduan:",
@@ -810,7 +813,134 @@ function initializeComplaintForm() {
     success.setAttribute("tabindex", "-1");
     success.focus();
     form.reset();
+    if (productPicker) productPicker.clear();
   });
+}
+
+function initializeComplaintProductPicker() {
+  const grid = document.getElementById("complaintProductGrid");
+  const filters = document.getElementById("complaintProductFilters");
+  const selectedContainer = document.getElementById("complaintSelectedProducts");
+  const count = document.getElementById("complaintProductCount");
+  if (!grid || !filters || !selectedContainer || !count) return;
+
+  const selectedProducts = new Set();
+  const categories = [
+    { value: "all", label: "Semua Produk" },
+    { value: "cleanser", label: "Cleanser" },
+    { value: "toner", label: "Toner" },
+    { value: "serum", label: "Serum" },
+    { value: "moisturizer", label: "Moisturizer" },
+    { value: "sunscreen", label: "Sunscreen" }
+  ];
+  let activeCategory = "all";
+
+  function renderSelectedProducts() {
+    selectedContainer.replaceChildren();
+    count.textContent = `${selectedProducts.size} dipilih`;
+
+    if (selectedProducts.size === 0) {
+      const empty = document.createElement("span");
+      empty.className = "complaint-selection-empty";
+      empty.textContent = "Belum ada produk dipilih";
+      selectedContainer.appendChild(empty);
+      return;
+    }
+
+    selectedProducts.forEach(index => {
+      const product = dataProduk[index];
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "complaint-selected-chip";
+      chip.setAttribute("aria-label", `Hapus ${product.brand} ${product.nama} dari pilihan`);
+      chip.append(`${product.brand} ${product.nama} `);
+      const removeIcon = document.createElement("span");
+      removeIcon.setAttribute("aria-hidden", "true");
+      removeIcon.textContent = "\u00D7";
+      chip.appendChild(removeIcon);
+      chip.addEventListener("click", () => {
+        selectedProducts.delete(index);
+        renderSelectedProducts();
+        renderProducts();
+      });
+      selectedContainer.appendChild(chip);
+    });
+  }
+
+  function renderProducts() {
+    grid.replaceChildren();
+    dataProduk.forEach((product, index) => {
+      if (activeCategory !== "all" && product.kategori !== activeCategory) return;
+
+      const label = document.createElement("label");
+      label.className = "complaint-product-card";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.name = "products";
+      checkbox.value = String(index);
+      checkbox.checked = selectedProducts.has(index);
+      checkbox.setAttribute("aria-label", `Pilih ${product.brand} ${product.nama}`);
+      checkbox.addEventListener("change", () => {
+        if (checkbox.checked) selectedProducts.add(index);
+        else selectedProducts.delete(index);
+        renderSelectedProducts();
+        label.classList.toggle("is-selected", checkbox.checked);
+      });
+
+      const imageWrap = document.createElement("span");
+      imageWrap.className = "complaint-product-image";
+      imageWrap.style.backgroundColor = `#${product.warna}`;
+      const image = document.createElement("img");
+      image.src = product.gambar;
+      image.alt = "";
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.addEventListener("error", () => {
+        imageWrap.innerHTML = '<i class="fa-solid fa-bottle-water" aria-hidden="true"></i>';
+      }, { once: true });
+      imageWrap.appendChild(image);
+
+      const details = document.createElement("span");
+      details.className = "complaint-product-details";
+      const name = document.createElement("span");
+      name.className = "complaint-product-name";
+      name.textContent = `${product.brand} ${product.nama}`;
+      const price = document.createElement("span");
+      price.className = "complaint-product-price";
+      price.textContent = product.harga;
+      details.append(name, price);
+
+      label.append(imageWrap, details, checkbox);
+      label.classList.toggle("is-selected", checkbox.checked);
+      grid.appendChild(label);
+    });
+  }
+
+  categories.forEach(category => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "complaint-product-filter";
+    button.textContent = category.label;
+    button.setAttribute("aria-pressed", String(category.value === activeCategory));
+    button.addEventListener("click", () => {
+      activeCategory = category.value;
+      filters.querySelectorAll(".complaint-product-filter").forEach(filter => {
+        filter.setAttribute("aria-pressed", String(filter === button));
+      });
+      renderProducts();
+    });
+    filters.appendChild(button);
+  });
+
+  renderProducts();
+  return {
+    selectedProducts,
+    clear() {
+      selectedProducts.clear();
+      renderSelectedProducts();
+      renderProducts();
+    }
+  };
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -819,5 +949,6 @@ document.addEventListener("DOMContentLoaded", () => {
   renderFeaturedProducts();
   renderProductDetail();
   initializeArticles();
-  initializeComplaintForm();
+  const productPicker = initializeComplaintProductPicker();
+  initializeComplaintForm(productPicker);
 });
