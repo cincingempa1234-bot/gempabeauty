@@ -75,7 +75,8 @@ html {
 
 @media (max-width: 900px) {
   .gempy-page > header {
-    position: relative;
+    position: sticky;
+    top: 0;
     flex-wrap: nowrap;
     gap: 8px;
     padding: 15px 20px;
