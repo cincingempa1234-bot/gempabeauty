@@ -742,6 +742,145 @@ function initializeArticles() {
   });
 }
 
+function setTestimonialStatus(element, message, isError) {
+  element.textContent = message;
+  element.setAttribute("role", isError ? "alert" : "status");
+  element.classList.remove("hidden");
+}
+
+function createTestimonialCard(testimonial) {
+  const card = makeElement("article", "bg-white p-8 rounded-2xl border border-sage shadow-sm flex flex-col justify-between");
+  const body = makeElement("div");
+  const stars = makeElement("div", "flex text-amber-400 gap-1 text-sm mb-4");
+  stars.setAttribute("role", "img");
+  stars.setAttribute("aria-label", `Rating ${testimonial.rating} dari 5 bintang`);
+  for (let value = 1; value <= 5; value += 1) {
+    stars.appendChild(makeElement("i", value <= testimonial.rating ? "fa-solid fa-star" : "fa-regular fa-star"));
+  }
+  const quote = makeElement("p", "text-charcoal/80 text-sm italic leading-relaxed", `“${testimonial.content}”`);
+  body.append(stars, quote);
+
+  const author = makeElement("div", "flex items-center gap-4 mt-6 pt-6 border-t border-sage/50");
+  const avatar = makeElement("div", "w-12 h-12 rounded-full bg-sage text-emerald-800 flex items-center justify-center font-bold", testimonial.name.slice(0, 1).toUpperCase());
+  avatar.setAttribute("aria-hidden", "true");
+  author.append(avatar, makeElement("h3", "font-bold text-charcoal text-sm", testimonial.name));
+  card.append(body, author);
+  return card;
+}
+
+function initializeTestimonialProductGallery() {
+  const gallery = document.getElementById("testimonialProductGallery");
+  if (!gallery) return;
+
+  dataProduk.forEach(product => {
+    const card = makeElement("figure", "overflow-hidden rounded-xl border border-sage bg-white shadow-sm");
+    const imageWrap = makeElement("div", "flex aspect-square items-center justify-center overflow-hidden");
+    imageWrap.style.backgroundColor = `#${product.warna}`;
+
+    const showFallback = () => {
+      imageWrap.replaceChildren(makeElement("span", "p-4 text-center text-xs font-semibold text-charcoal", `${product.brand} - Foto belum tersedia`));
+    };
+
+    if (product.gambar) {
+      const image = makeElement("img", "h-full w-full object-contain p-3");
+      image.src = product.gambar;
+      image.alt = `${product.brand} ${product.nama}`;
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.addEventListener("error", showFallback, { once: true });
+      imageWrap.appendChild(image);
+    } else {
+      showFallback();
+    }
+
+    const caption = makeElement("figcaption", "p-3");
+    caption.appendChild(makeElement("span", "block text-[10px] font-bold uppercase tracking-wide text-emerald-800", product.brand));
+    caption.appendChild(makeElement("span", "mt-1 block text-xs font-semibold leading-snug text-charcoal", product.nama));
+    card.append(imageWrap, caption);
+    gallery.appendChild(card);
+  });
+}
+
+function initializeTestimonialFeature() {
+  const form = document.getElementById("testimonialForm");
+  if (!form) return;
+
+  const formPanel = document.getElementById("testimonialFormPanel");
+  const formToggle = document.getElementById("toggleTestimonialForm");
+  const formStatus = document.getElementById("testimonialFormStatus");
+  const storageStatus = document.getElementById("testimonialStorageStatus");
+  const publicReviews = document.getElementById("communityTestimonials");
+  const submitButton = form.querySelector('button[type="submit"]');
+
+  formToggle.addEventListener("click", () => {
+    const isOpen = formPanel.classList.toggle("hidden") === false;
+    formToggle.setAttribute("aria-expanded", String(isOpen));
+    if (isOpen) document.getElementById("testimonialName").focus();
+  });
+
+  let testimonials;
+  try {
+    const saved = localStorage.getItem("gempy_testimonials");
+    testimonials = saved ? JSON.parse(saved) : [];
+    if (!Array.isArray(testimonials) || testimonials.some(testimonial => (
+      !testimonial
+      || typeof testimonial.id !== "string"
+      || typeof testimonial.name !== "string"
+      || !Number.isInteger(testimonial.rating)
+      || testimonial.rating < 1
+      || testimonial.rating > 5
+      || typeof testimonial.content !== "string"
+    ))) {
+      throw new Error("Format data testimoni lokal tidak valid.");
+    }
+    testimonials.forEach(testimonial => publicReviews.appendChild(createTestimonialCard(testimonial)));
+  } catch (error) {
+    console.error("Testimoni yang tersimpan tidak dapat dibaca.", error);
+    setTestimonialStatus(storageStatus, "Testimoni lokal tidak dapat dibaca. Penyimpanan browser mungkin tidak tersedia atau datanya rusak.", true);
+    submitButton.disabled = true;
+    return;
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const nameInput = document.getElementById("testimonialName");
+    const messageInput = document.getElementById("testimonialMessage");
+    nameInput.value = nameInput.value.trim();
+    messageInput.value = messageInput.value.trim();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const data = new FormData(form);
+    const testimonial = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      name: String(data.get("name")).trim(),
+      rating: Number(data.get("rating")),
+      content: String(data.get("content")).trim(),
+      createdAt: new Date().toISOString()
+    };
+    submitButton.disabled = true;
+    submitButton.textContent = "Mengirim...";
+
+    try {
+      const updatedTestimonials = [testimonial, ...testimonials];
+      localStorage.setItem("gempy_testimonials", JSON.stringify(updatedTestimonials));
+      testimonials = updatedTestimonials;
+      publicReviews.prepend(createTestimonialCard(testimonial));
+      form.reset();
+      setTestimonialStatus(formStatus, "Testimoni berhasil disimpan dan langsung ditampilkan di halaman ini.", false);
+      setTestimonialStatus(storageStatus, "Testimoni baru tersimpan pada browser/perangkat ini dan tetap tampil setelah halaman dimuat ulang.", false);
+    } catch (error) {
+      console.error("Testimoni gagal disimpan ke penyimpanan browser.", error);
+      setTestimonialStatus(formStatus, "Testimoni gagal disimpan. Periksa ruang penyimpanan browser lalu coba lagi.", true);
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = "Kirim Testimoni";
+    }
+  });
+}
+
 function initializeComplaintForm(productPicker) {
   const form = document.getElementById("complaintForm");
   if (!form) return;
@@ -972,6 +1111,8 @@ document.addEventListener("DOMContentLoaded", () => {
   renderFeaturedProducts();
   renderProductDetail();
   initializeArticles();
+  initializeTestimonialProductGallery();
+  initializeTestimonialFeature();
   const productPicker = initializeComplaintProductPicker();
   initializeComplaintForm(productPicker);
 });
