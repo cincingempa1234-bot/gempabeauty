@@ -77,53 +77,60 @@ html {
   .gempy-page > header {
     position: sticky;
     top: 0;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 8px;
     padding: 15px 20px;
   }
 
   .gempy-page > header nav#mobileMenu {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    left: 0;
-    z-index: 35;
-    display: none;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-    padding: 12px 20px 18px;
-    border-bottom: 1px solid var(--gempy-sage-deep);
-    background: rgba(251, 248, 243, 0.98);
-    box-shadow: 0 12px 24px rgba(52, 69, 59, 0.1);
-  }
-
-  .gempy-page > header nav#mobileMenu.is-open {
     display: flex;
+    position: static;
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 8px 0 4px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
   }
 
   .gempy-page > header nav#mobileMenu a {
     border-radius: 8px;
-    padding: 10px 12px;
+    padding: 6px 8px;
   }
 
   .gempy-page > header .products-menu-toggle {
-    display: inline-flex;
+    display: none;
+  }
+
+  .gempy-page nav.sticky #mobileMenu {
+    display: flex !important;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 12px;
+    padding: 8px 16px 12px;
   }
 
   .gempy-page nav.sticky #mobileMenu.is-open {
-    display: block !important;
+    display: flex !important;
   }
 
   .gempy-page nav.sticky #mobileMenu a {
     display: block;
     border-radius: 8px;
-    padding-top: 10px;
-    padding-bottom: 10px;
+    padding: 6px 8px;
+  }
+
+  .gempy-page nav.sticky #mobileMenu > a {
+    margin: 0;
   }
 
   .gempy-page nav.sticky #mobileMenuBtn {
-    display: inline-flex !important;
+    display: none !important;
   }
 
   .gempy-page > header .logo-text {
@@ -196,6 +203,12 @@ html {
 
 .gempy-page .hidden {
   display: none !important;
+}
+
+@media (min-width: 901px) {
+  .gempy-page nav .hidden.md\:flex {
+    display: flex !important;
+  }
 }
 
 .gempy-page a {
